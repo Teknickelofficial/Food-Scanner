@@ -13,12 +13,10 @@
     :root {
       --bg-canvas: #f2f2f7;
       --bg-elevated: #ffffff;
-      --bg-grouped: #ffffff;
       --bg-fill: rgba(120, 120, 128, 0.12);
       --bg-fill-secondary: rgba(120, 120, 128, 0.07);
       --label: #000000;
       --label-secondary: rgba(60, 60, 67, 0.68);
-      --label-tertiary: rgba(60, 60, 67, 0.44);
       --separator: rgba(60, 60, 67, 0.13);
       --accent: #007aff;
       --accent-hover: #0066d6;
@@ -56,12 +54,10 @@
       :root {
         --bg-canvas: #000000;
         --bg-elevated: #1c1c1e;
-        --bg-grouped: #1c1c1e;
         --bg-fill: rgba(120, 120, 128, 0.24);
         --bg-fill-secondary: rgba(120, 120, 128, 0.15);
         --label: #ffffff;
         --label-secondary: rgba(235, 235, 245, 0.68);
-        --label-tertiary: rgba(235, 235, 245, 0.42);
         --separator: rgba(84, 84, 88, 0.46);
         --accent: #0a84ff;
         --accent-hover: #409cff;
@@ -101,54 +97,6 @@
       overflow-x: clip;
     }
 
-    .ambient-field {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .ambient-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(72px);
-      opacity: 0.42;
-      transform: translate3d(0, 0, 0);
-      animation: driftOrb 18s var(--ease-apple) infinite alternate;
-    }
-
-    .orb-1 {
-      width: min(46vw, 440px);
-      height: min(46vw, 440px);
-      top: -8%;
-      left: -6%;
-      background: rgba(0, 122, 255, 0.24);
-    }
-
-    .orb-2 {
-      width: min(42vw, 390px);
-      height: min(42vw, 390px);
-      top: 14%;
-      right: -8%;
-      background: rgba(52, 199, 89, 0.2);
-      animation-delay: -6s;
-    }
-
-    .orb-3 {
-      width: min(50vw, 460px);
-      height: min(50vw, 460px);
-      bottom: -14%;
-      left: 22%;
-      background: rgba(255, 149, 0, 0.16);
-      animation-delay: -11s;
-    }
-
-    @keyframes driftOrb {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(24px, -18px, 0) scale(1.06); }
-    }
-
     .topbar {
       position: sticky;
       top: 0;
@@ -164,32 +112,17 @@
       border-bottom: 0.5px solid var(--separator);
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      min-width: 0;
-    }
-
-    .app-title {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      white-space: nowrap;
-    }
+    .brand-group { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .app-title { margin: 0; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); font-weight: 700; white-space: nowrap; }
 
     .desktop-segmented {
       position: relative;
       display: none;
       grid-template-columns: repeat(3, 1fr);
-      align-items: center;
       padding: 4px;
       border-radius: 999px;
       background: var(--bg-fill);
       border: 0.5px solid var(--glass-specular-border);
-      box-shadow: var(--glass-rim);
     }
 
     .seg-thumb {
@@ -200,8 +133,6 @@
       width: calc((100% - 8px) / 3);
       border-radius: 999px;
       background: var(--glass-surface-elevated);
-      border: 0.5px solid var(--glass-specular-border);
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08), var(--glass-rim);
       transform: translateX(calc(var(--tab-index, 0) * 100%));
       transition: transform 0.42s var(--spring-snappy);
       pointer-events: none;
@@ -217,45 +148,26 @@
       font-family: inherit;
       font-size: 0.875rem;
       font-weight: 600;
-      letter-spacing: -0.015em;
       min-height: 36px;
       padding: 0 18px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      white-space: nowrap;
-      transition: color 0.2s var(--ease-apple), transform 0.26s var(--spring-snappy);
     }
-
-    .seg-tab:hover { color: var(--label); }
-    .seg-tab:active { transform: scale(0.95); }
     .seg-tab.active { color: var(--label); }
 
     .count-pill {
       font-size: 0.75rem;
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
       padding: 1px 7px;
       border-radius: 999px;
       background: var(--bg-fill);
-      color: var(--label);
-      transition: background-color 0.22s var(--ease-apple), color 0.22s var(--ease-apple);
     }
+    .seg-tab.active .count-pill { background: var(--accent); color: #fff; }
 
-    .seg-tab.active .count-pill {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .status-chip {
       display: inline-flex;
@@ -265,24 +177,13 @@
       padding: 0 11px;
       border-radius: 999px;
       font-size: 0.8125rem;
-      font-weight: 500;
       color: var(--label-secondary);
       background: var(--bg-fill-secondary);
       border: 0.5px solid var(--glass-specular-border);
     }
 
-    .status-led {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--orange);
-      flex-shrink: 0;
-      transition: background-color 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple);
-    }
-    .status-led.ready {
-      background: var(--green);
-      box-shadow: 0 0 8px rgba(52, 199, 89, 0.55);
-    }
+    .status-led { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+    .status-led.ready { background: var(--green); box-shadow: 0 0 8px rgba(52, 199, 89, 0.55); }
 
     .glass-action-sm {
       appearance: none;
@@ -297,30 +198,17 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      white-space: nowrap;
-      transition: transform 0.32s var(--spring-snappy), background-color 0.2s var(--ease-apple), opacity 0.2s var(--ease-apple);
     }
-
-    .glass-action-sm:active:not(:disabled) { transform: scale(0.94); }
-    .glass-action-sm:disabled { opacity: 0.45; cursor: not-allowed; }
-
     .glass-action-sm.ghost {
       background: var(--glass-surface);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
       color: var(--label);
       border: 1px solid var(--glass-specular-border);
-      box-shadow: var(--glass-rim);
     }
-
     .glass-action-sm.danger {
       background: rgba(255, 59, 48, 0.11);
       color: var(--red);
       border: 0.5px solid rgba(255, 59, 48, 0.26);
     }
-
-    .install-pill { display: none; }
-    .install-pill.visible { display: inline-flex; }
 
     .stage-container {
       position: relative;
@@ -332,32 +220,16 @@
     }
 
     .view-section { display: none; }
-    .view-section.active {
-      display: block;
-      animation: viewSpringIn 0.42s var(--spring-gentle) both;
-    }
+    .view-section.active { display: block; animation: viewSpringIn 0.42s var(--spring-gentle) both; }
 
     @keyframes viewSpringIn {
       0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.99); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    .large-title {
-      margin: 0 0 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      font-size: clamp(1.75rem, 3.8vw, 2.125rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-    }
+    .large-title { margin: 0 0 16px; font-size: clamp(1.75rem, 3.8vw, 2.125rem); font-weight: 700; }
 
-    /* CAMERA STAGE: 9:16 Portrait Aspect Ratio */
-    .camera-shell {
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
+    .camera-shell { width: 100%; max-width: 420px; margin: 0 auto; }
     .camera-card {
       background: var(--bg-elevated);
       border: 0.5px solid var(--separator);
@@ -373,7 +245,6 @@
       max-height: min(64dvh, 620px);
       background: #0a0a0c;
       overflow: hidden;
-      margin: 0 auto;
     }
 
     video, #overlay-canvas {
@@ -384,11 +255,7 @@
       object-fit: cover;
       display: block;
     }
-
-    #overlay-canvas {
-      display: none;
-      cursor: pointer;
-    }
+    #overlay-canvas { display: none; cursor: pointer; }
 
     .glass-reticle {
       position: absolute;
@@ -406,13 +273,9 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      color: #ffffff;
+      color: #fff;
       background: rgba(20, 20, 24, 0.52);
-      backdrop-filter: blur(18px) saturate(170%);
-      -webkit-backdrop-filter: blur(18px) saturate(170%);
-      border: 0.5px solid rgba(255, 255, 255, 0.3);
-      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(18px);
     }
 
     .switch-cam-btn {
@@ -426,31 +289,15 @@
       border-radius: 999px;
       border: 0.5px solid rgba(255, 255, 255, 0.34);
       background: rgba(20, 20, 24, 0.56);
-      backdrop-filter: blur(18px) saturate(175%);
-      -webkit-backdrop-filter: blur(18px) saturate(175%);
-      color: #ffffff;
+      backdrop-filter: blur(18px);
+      color: #fff;
       font-family: inherit;
       font-size: 0.75rem;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       cursor: pointer;
-      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.4), 0 4px 14px rgba(0, 0, 0, 0.25);
-      transition: transform 0.3s var(--spring-snappy), background-color 0.2s var(--ease-apple);
     }
 
-    .switch-cam-btn:active:not(:disabled) { transform: scale(0.93); }
-    .switch-cam-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .shutter-flash {
-      position: absolute;
-      inset: 0;
-      background: #ffffff;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.14s var(--ease-apple);
-    }
+    .shutter-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity 0.14s; }
     .shutter-flash.on { opacity: 0.72; }
 
     .camera-dock {
@@ -465,7 +312,6 @@
     .context-clue-box {
       display: flex;
       align-items: center;
-      gap: 8px;
       padding: 6px 10px;
       border-radius: 14px;
       background: var(--bg-fill-secondary);
@@ -474,7 +320,6 @@
 
     .context-clue-input {
       flex: 1;
-      min-width: 0;
       min-height: 32px;
       border: none;
       background: transparent;
@@ -482,10 +327,7 @@
       font-family: inherit;
       font-size: 0.8125rem;
     }
-
-    .context-clue-input:focus {
-      outline: none;
-    }
+    .context-clue-input:focus { outline: none; }
 
     .ocr-readout {
       font-size: 0.75rem;
@@ -496,10 +338,7 @@
       border: 0.5px solid var(--separator);
       line-height: 1.35;
     }
-
-    .ocr-readout strong {
-      color: var(--label);
-    }
+    .ocr-readout strong { color: var(--label); }
 
     .status-row {
       display: flex;
@@ -508,39 +347,22 @@
       gap: 10px;
       font-size: 0.875rem;
       color: var(--label-secondary);
-      min-height: 24px;
     }
-
-    .status-row > span:first-child {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .status-row strong {
-      color: var(--label);
-      font-weight: 600;
-    }
+    .status-row strong { color: var(--label); }
 
     .inline-link {
       appearance: none;
       background: none;
       border: none;
-      padding: 4px 2px;
       color: var(--accent);
       font-family: inherit;
       font-size: 0.875rem;
       font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
       cursor: pointer;
+      white-space: nowrap;
     }
-    .inline-link:hover { text-decoration: underline; }
 
-    .dock-actions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
+    .dock-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
     .glass-btn {
       appearance: none;
@@ -550,53 +372,23 @@
       font-family: inherit;
       font-size: 0.9375rem;
       font-weight: 600;
-      letter-spacing: -0.015em;
-      white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.38s var(--spring-snappy), background-color 0.22s var(--ease-apple), box-shadow 0.26s var(--ease-apple), opacity 0.2s var(--ease-apple);
+      white-space: nowrap;
     }
-
-    .glass-btn:active:not(:disabled) { transform: scale(0.95); }
     .glass-btn:disabled { opacity: 0.42; cursor: not-allowed; }
-
     .glass-btn-secondary {
-      background:
-        radial-gradient(180px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.28), transparent 70%),
-        var(--glass-surface);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
+      background: var(--glass-surface);
       color: var(--label);
       border: 1px solid var(--glass-specular-border);
-      box-shadow: var(--glass-shadow), var(--glass-rim);
     }
-
-    .glass-btn-secondary:hover:not(:disabled) {
-      background: var(--glass-surface-elevated);
-      transform: translateY(-1px);
-    }
-
-    .glass-btn-secondary:active:not(:disabled) {
-      transform: scale(0.95);
-    }
-
     .glass-btn-primary {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%), var(--accent);
-      color: #ffffff;
+      background: var(--accent);
+      color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 10px 24px var(--accent-glow), inset 0 1px 0.75px rgba(255, 255, 255, 0.5);
-    }
-
-    .glass-btn-primary:hover:not(:disabled) {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%), var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .glass-btn-primary:active:not(:disabled) {
-      transform: scale(0.95);
     }
 
     .surface-panel {
@@ -607,45 +399,19 @@
       box-shadow: var(--glass-shadow);
     }
 
-    .panel-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .toolbar-buttons {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .composer-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .panel-toolbar, .toolbar-buttons { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .composer-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
     .composer-qty {
       width: 64px;
       min-height: 44px;
-      padding: 0 8px;
       border-radius: 14px;
       border: 0.5px solid var(--separator);
       background: var(--bg-fill-secondary);
       color: var(--label);
       font-family: inherit;
-      font-size: 0.9375rem;
       font-weight: 600;
-      font-variant-numeric: tabular-nums;
       text-align: center;
-      flex-shrink: 0;
     }
-
     .composer-input {
       flex: 1;
       min-width: 0;
@@ -659,18 +425,7 @@
       font-size: 0.9375rem;
     }
 
-    .composer-qty:focus, .composer-input:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: -1px;
-      background: var(--bg-elevated);
-    }
-
-    .basket-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
-      gap: 12px;
-    }
-
+    .basket-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(154px, 1fr)); gap: 12px; }
     .empty-card {
       grid-column: 1 / -1;
       text-align: center;
@@ -679,7 +434,6 @@
       background: var(--bg-fill-secondary);
       border: 0.5px solid var(--separator);
       color: var(--label-secondary);
-      font-size: 0.9375rem;
     }
 
     .ingredient-tile {
@@ -691,50 +445,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
       gap: 10px;
-      transition: transform 0.36s var(--spring-snappy), border-color 0.2s var(--ease-apple);
     }
 
-    .ingredient-tile:hover { transform: translateY(-2px); }
-    .ingredient-tile.editing {
-      border-color: var(--accent);
-      background: var(--bg-elevated);
-    }
-
-    .symbol-well {
-      width: 52px;
-      height: 52px;
-      border-radius: 999px;
-      background:
-        radial-gradient(90px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.32), transparent 72%),
-        var(--glass-surface);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-specular-border);
-      box-shadow: var(--glass-rim);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--label);
-    }
-
-    .symbol-well svg {
-      width: 24px;
-      height: 24px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .ingredient-label {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      text-transform: capitalize;
-      letter-spacing: -0.015em;
-    }
+    .ingredient-label { font-size: 0.9375rem; font-weight: 600; text-transform: capitalize; text-align: center; }
 
     .glass-stepper {
       display: inline-flex;
@@ -743,10 +457,7 @@
       padding: 3px;
       border-radius: 999px;
       background: var(--glass-surface);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
       border: 1px solid var(--glass-specular-border);
-      box-shadow: var(--glass-rim);
     }
 
     .step-circle {
@@ -757,39 +468,11 @@
       border: none;
       background: var(--bg-fill);
       color: var(--label);
-      font-size: 1.0625rem;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.3s var(--spring-snappy), background-color 0.18s var(--ease-apple);
     }
 
-    .step-circle:active { transform: scale(0.88); }
-    .step-circle:hover { background: var(--bg-fill-secondary); }
-
-    .step-num {
-      min-width: 26px;
-      font-size: 0.9375rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      text-align: center;
-    }
-
-    .step-direct {
-      width: 44px;
-      height: 30px;
-      border-radius: 999px;
-      border: 1px solid var(--accent);
-      background: var(--bg-elevated);
-      color: var(--label);
-      font-family: inherit;
-      font-size: 0.875rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
+    .step-num { min-width: 26px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
     .delete-circle {
       appearance: none;
       position: absolute;
@@ -800,43 +483,13 @@
       border-radius: 999px;
       border: 0.5px solid var(--glass-specular-border);
       background: var(--glass-surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       color: var(--label-secondary);
-      font-size: 0.95rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.28s var(--spring-snappy), color 0.18s var(--ease-apple);
     }
 
-    .delete-circle:active { transform: scale(0.88); }
-    .delete-circle:hover { color: var(--red); }
-
-    .panel-footer-bar {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 0.5px solid var(--separator);
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .filter-capsule {
-      position: relative;
-      display: inline-grid;
-      grid-template-columns: repeat(2, auto);
-      gap: 4px;
-      padding: 4px;
-      border-radius: 999px;
-      background: var(--bg-fill);
-      border: 0.5px solid var(--glass-specular-border);
-      box-shadow: var(--glass-rim);
-    }
-
+    .panel-footer-bar { margin-top: 20px; padding-top: 16px; border-top: 0.5px solid var(--separator); display: flex; justify-content: flex-end; }
+    .filter-capsule { display: inline-grid; grid-template-columns: repeat(2, auto); gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg-fill); }
     .filter-seg {
-      position: relative;
-      z-index: 1;
       appearance: none;
       border: none;
       background: transparent;
@@ -848,169 +501,33 @@
       padding: 0 14px;
       border-radius: 999px;
       cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.2s var(--ease-apple), transform 0.28s var(--spring-snappy), background-color 0.22s var(--ease-apple);
     }
+    .filter-seg.active { background: var(--glass-surface-elevated); color: var(--label); }
 
-    .filter-seg:active { transform: scale(0.95); }
-    .filter-seg.active {
-      background: var(--glass-surface-elevated);
-      color: var(--label);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), var(--glass-rim);
-    }
+    .basket-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .glass-chip { font-size: 0.8125rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--glass-surface); border: 0.5px solid var(--glass-specular-border); text-transform: capitalize; }
+    .glass-chip.clue { text-transform: none; color: var(--purple); background: var(--purple-soft); }
 
-    .pantry-caption {
-      font-size: 0.8125rem;
-      color: var(--label-secondary);
-      margin-bottom: 14px;
-    }
+    .recipe-row-card { background: var(--bg-canvas); border: 0.5px solid var(--separator); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
+    .recipe-row-card.llm-card { border-color: rgba(175, 82, 222, 0.32); }
+    .recipe-header { display: flex; gap: 14px; align-items: center; }
+    .recipe-thumb, .llm-badge-avatar { width: 74px; height: 74px; border-radius: 16px; flex-shrink: 0; }
+    .recipe-thumb { object-fit: cover; }
+    .llm-badge-avatar { display: flex; align-items: center; justify-content: center; background: var(--purple-soft); color: var(--purple); font-weight: 700; }
 
-    .basket-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .glass-chip {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--glass-surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 0.5px solid var(--glass-specular-border);
-      box-shadow: var(--glass-rim);
-      text-transform: capitalize;
-    }
-
-    .glass-chip.clue {
-      text-transform: none;
-      color: var(--purple);
-      background: var(--purple-soft);
-    }
-
-    .recipe-row-card {
-      background: var(--bg-canvas);
-      border: 0.5px solid var(--separator);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 12px;
-      transition: transform 0.32s var(--spring-gentle);
-    }
-
-    .recipe-row-card:hover { transform: translateY(-1px); }
-
-    .recipe-row-card.llm-card {
-      border-color: rgba(175, 82, 222, 0.32);
-    }
-
-    .recipe-header {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .recipe-thumb {
-      width: 74px;
-      height: 74px;
-      border-radius: 16px;
-      object-fit: cover;
-      border: 0.5px solid var(--separator);
-      flex-shrink: 0;
-    }
-
-    .llm-badge-avatar {
-      width: 74px;
-      height: 74px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--purple-soft);
-      color: var(--purple);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      border: 0.5px solid rgba(175, 82, 222, 0.3);
-      flex-shrink: 0;
-    }
-
-    .pill-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .pill-ok {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--green);
-      background: var(--green-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .pill-warn {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--orange);
-      background: var(--orange-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .pill-llm {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--purple);
-      background: var(--purple-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .recipe-title {
-      margin: 0 0 2px;
-      font-size: 1.0625rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .recipe-sub {
-      font-size: 0.8125rem;
-      color: var(--label-secondary);
-    }
-
-    details {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 0.5px solid var(--separator);
-    }
-
-    summary {
-      cursor: pointer;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--accent);
-      list-style: none;
-    }
-
-    .ing-bullets {
-      margin: 10px 0 14px;
-      padding-left: 20px;
-      font-size: 0.875rem;
-    }
+    .pill-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .pill-ok { font-size: 0.75rem; font-weight: 600; color: var(--green); background: var(--green-soft); padding: 2px 9px; border-radius: 999px; }
+    .pill-warn { font-size: 0.75rem; font-weight: 600; color: var(--orange); background: var(--orange-soft); padding: 2px 9px; border-radius: 999px; }
+    .pill-llm { font-size: 0.75rem; font-weight: 600; color: var(--purple); background: var(--purple-soft); padding: 2px 9px; border-radius: 999px; }
+    .recipe-title { margin: 0 0 2px; font-size: 1.0625rem; font-weight: 700; }
+    .recipe-sub { font-size: 0.8125rem; color: var(--label-secondary); }
+    details { margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--separator); }
+    summary { cursor: pointer; font-size: 0.875rem; font-weight: 600; color: var(--accent); list-style: none; }
+    .ing-bullets { margin: 10px 0 14px; padding-left: 20px; font-size: 0.875rem; }
     .ing-bullets li.have { color: var(--green); font-weight: 600; }
     .ing-bullets li.pantry { color: var(--label-secondary); }
     .ing-bullets li.need { color: var(--orange); font-weight: 600; }
-
-    .steps-copy {
-      white-space: pre-line;
-      font-size: 0.875rem;
-      line-height: 1.55;
-      color: var(--label);
-    }
+    .steps-copy { white-space: pre-line; font-size: 0.875rem; line-height: 1.55; }
 
     .floating-tab-dock {
       position: fixed;
@@ -1025,13 +542,9 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
       z-index: 30;
-      background:
-        radial-gradient(240px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.28), transparent 70%),
-        var(--glass-surface-elevated);
-      backdrop-filter: blur(28px) saturate(195%) brightness(1.04);
-      -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(1.04);
+      background: var(--glass-surface-elevated);
+      backdrop-filter: blur(28px);
       border: 1px solid var(--glass-specular-border);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16), var(--glass-rim);
     }
 
     .dock-thumb {
@@ -1042,8 +555,6 @@
       width: calc((100% - 8px) / 3);
       border-radius: 999px;
       background: var(--glass-surface);
-      border: 0.5px solid var(--glass-specular-border);
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.09), var(--glass-rim);
       transform: translateX(calc(var(--tab-index, 0) * 100%));
       transition: transform 0.42s var(--spring-snappy);
       pointer-events: none;
@@ -1059,47 +570,15 @@
       font-family: inherit;
       font-size: 0.8125rem;
       font-weight: 600;
-      letter-spacing: -0.015em;
       border-radius: 999px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      white-space: nowrap;
-      transition: color 0.2s var(--ease-apple), transform 0.28s var(--spring-snappy);
     }
-
-    .dock-tab:active { transform: scale(0.93); }
     .dock-tab.active { color: var(--label); }
 
     @media (max-width: 859px) {
-      :root {
-        --dock-clear: calc(144px + var(--safe-bottom));
-      }
-
-      .stage-container {
-        padding: 12px calc(12px + var(--safe-right)) var(--dock-clear) calc(12px + var(--safe-left));
-      }
-
-      .camera-shell {
-        max-width: 340px;
-      }
-
-      .camera-card {
-        border-radius: 22px;
-      }
-
-      .camera-frame {
-        aspect-ratio: 9 / 16;
-        max-height: min(50dvh, 420px);
-      }
-
-      .camera-dock {
-        padding: 12px;
-        gap: 10px;
-      }
-
+      :root { --dock-clear: calc(144px + var(--safe-bottom)); }
+      .camera-shell { max-width: 340px; }
+      .camera-frame { max-height: min(50dvh, 420px); }
       .dock-actions {
         position: fixed;
         left: 50%;
@@ -1107,114 +586,30 @@
         transform: translateX(-50%);
         width: min(440px, calc(100% - 24px - var(--safe-left) - var(--safe-right)));
         z-index: 28;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
         padding: 6px;
         border-radius: 999px;
         background: var(--glass-surface-elevated);
-        backdrop-filter: blur(26px) saturate(190%);
-        -webkit-backdrop-filter: blur(26px) saturate(190%);
+        backdrop-filter: blur(26px);
         border: 1px solid var(--glass-specular-border);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16), var(--glass-rim);
       }
-
-      body:not(.on-camera) .dock-actions {
-        display: none;
-      }
-
-      .dock-actions .glass-btn {
-        min-height: 42px;
-        padding: 0 12px;
-        font-size: 0.875rem;
-        gap: 6px;
-      }
-
-      .surface-panel {
-        border-radius: 22px;
-        padding: 16px 14px;
-      }
-
-      .composer-bar {
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .composer-input {
-        flex: 1 1 160px;
-      }
-
-      .composer-bar .glass-btn {
-        min-height: 44px;
-        padding: 0 16px;
-      }
-
-      .panel-footer-bar {
-        margin-top: 16px;
-        padding-top: 12px;
-      }
-
-      .panel-footer-bar .glass-btn {
-        width: 100%;
-        min-height: 44px;
-      }
-    }
-
-    @media (max-width: 390px) {
-      .dock-tab {
-        font-size: 0.75rem;
-      }
-      .status-chip {
-        padding: 0 9px;
-        font-size: 0.75rem;
-      }
-      .dock-actions .glass-btn {
-        font-size: 0.8125rem;
-        padding: 0 10px;
-      }
+      body:not(.on-camera) .dock-actions { display: none; }
+      .dock-actions .glass-btn { min-height: 42px; font-size: 0.875rem; }
+      .composer-bar { flex-wrap: wrap; }
+      .panel-footer-bar .glass-btn { width: 100%; }
     }
 
     @media (min-width: 860px) {
       .desktop-segmented { display: grid; }
       .floating-tab-dock { display: none; }
-      .stage-container {
-        padding: 28px 28px 48px;
-      }
-      .basket-grid {
-        grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
-      }
-    }
-
-    @media (min-width: 1200px) {
-      .stage-container {
-        max-width: 1140px;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .recipe-header { align-items: flex-start; }
-      .status-chip span:last-child { max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
+      .stage-container { padding: 28px 28px 48px; }
     }
   </style>
 </head>
 <body class="on-camera">
-
-  <div class="ambient-field" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
-  </div>
-
   <header class="topbar">
     <div class="brand-group">
       <h1 class="app-title">Mise en Place</h1>
-      <nav class="desktop-segmented" id="desktop-nav" aria-label="Sections">
+      <nav class="desktop-segmented" id="desktop-nav">
         <span class="seg-thumb" aria-hidden="true"></span>
         <button type="button" class="seg-tab active" data-target="camera" data-index="0">Camera</button>
         <button type="button" class="seg-tab" data-target="basket" data-index="1">
@@ -1225,7 +620,6 @@
     </div>
 
     <div class="topbar-right">
-      <button type="button" class="glass-action-sm ghost install-pill" id="install-btn">Install</button>
       <div class="status-chip" role="status" aria-live="polite">
         <span class="status-led" id="model-dot"></span>
         <span id="model-text">Loading</span>
@@ -1234,7 +628,6 @@
   </header>
 
   <main class="stage-container">
-    <!-- CAMERA VIEW -->
     <section class="view-section active" id="view-camera">
       <div class="camera-shell">
         <div class="camera-card">
@@ -1242,9 +635,9 @@
             <video id="video" autoplay playsinline muted></video>
             <canvas id="overlay-canvas" title="Tap photo to resume camera"></canvas>
             <div class="glass-reticle">
-              <span class="reticle-glass-tag">9:16 · Items &amp; labels</span>
+              <span class="reticle-glass-tag">9:16 · Open Caption + Food Check</span>
             </div>
-            <button type="button" class="switch-cam-btn" id="switch-cam-btn" aria-label="Switch camera">
+            <button type="button" class="switch-cam-btn" id="switch-cam-btn">
               <span id="cam-facing-label">Back Cam</span>
             </button>
             <div class="shutter-flash" id="flash"></div>
@@ -1252,22 +645,17 @@
 
           <div class="camera-dock">
             <div class="context-clue-box">
-              <input
-                type="text"
-                class="context-clue-input"
-                id="context-clue-input"
-                placeholder="Context clue (e.g. quick dinner, spicy, dairy-free, 2 servings)"
-              />
+              <input type="text" class="context-clue-input" id="context-clue-input" placeholder="Context clue (e.g. quick dinner, spicy, 2 servings)" />
             </div>
             <div class="ocr-readout" id="ocr-readout">
-              <strong>Text Clues:</strong> Point camera at labels, cartons, or notes when snapping.
+              <strong>Model Readout:</strong> Waiting for snapshot...
             </div>
             <div class="status-row">
-              <span id="cam-status">Starting 9:16 camera, OCR &amp; vision models...</span>
+              <span id="cam-status">Starting 9:16 camera &amp; open-ended vision model...</span>
               <button type="button" class="inline-link" id="open-basket-link">Basket (<span id="inline-count">0</span>)</button>
             </div>
             <div class="dock-actions">
-              <button type="button" class="glass-btn glass-btn-secondary" id="snap-btn" disabled>Snap &amp; Count</button>
+              <button type="button" class="glass-btn glass-btn-secondary" id="snap-btn" disabled>Snap &amp; Check</button>
               <button type="button" class="glass-btn glass-btn-primary" id="find-btn" disabled>Find Recipes (0)</button>
             </div>
           </div>
@@ -1275,65 +663,45 @@
       </div>
     </section>
 
-    <!-- BASKET VIEW -->
     <section class="view-section" id="view-basket">
       <div class="surface-panel">
         <h2 class="large-title">Basket (<span id="basket-count">0</span>)</h2>
-
         <div class="panel-toolbar">
           <div class="toolbar-buttons">
-            <button type="button" class="glass-action-sm ghost" id="adjust-qty-btn">Edit Quantities</button>
             <button type="button" class="glass-action-sm danger" id="clear-btn" style="display:none;">Clear All</button>
           </div>
         </div>
-
         <div class="composer-bar">
-          <input type="number" class="composer-qty" id="qty-input" min="1" max="99" value="1" aria-label="Quantity" />
-          <input type="text" class="composer-input" id="type-input" placeholder="Add ingredient (e.g. 3 eggs, garlic, onion)" />
+          <input type="number" class="composer-qty" id="qty-input" min="1" max="99" value="1" />
+          <input type="text" class="composer-input" id="type-input" placeholder="Add ingredient (e.g. 2 pineapples, ground beef)" />
           <button type="button" class="glass-btn glass-btn-secondary" id="add-btn">Add</button>
         </div>
-
         <div class="composer-bar">
-          <input
-            type="text"
-            class="composer-input"
-            id="basket-clue-input"
-            placeholder="Add context note (e.g. high protein, 15 min, one-pan, no oven)"
-          />
+          <input type="text" class="composer-input" id="basket-clue-input" placeholder="Context clue (e.g. high protein, 15 min, one-pan)" />
           <button type="button" class="glass-btn glass-btn-secondary" id="save-clue-btn">Set Clue</button>
         </div>
-
         <div class="basket-grid" id="logo-grid">
           <div class="empty-card">No ingredients yet. Snap items in Camera or add them above.</div>
         </div>
-
         <div class="panel-footer-bar">
           <button type="button" class="glass-btn glass-btn-primary" id="basket-find-btn" disabled>Find Recipes</button>
         </div>
       </div>
     </section>
 
-    <!-- RECIPES VIEW -->
     <section class="view-section" id="view-recipes">
       <div class="surface-panel">
         <h2 class="large-title">Recipes</h2>
-
         <div class="panel-toolbar">
-          <div class="filter-capsule" role="group" aria-label="Ingredient filter">
+          <div class="filter-capsule">
             <button type="button" class="filter-seg active" id="mode-all-btn" data-mode="all">Allow Extra Ingredients</button>
             <button type="button" class="filter-seg" id="mode-strict-btn" data-mode="strict">Basket + Pantry Only</button>
           </div>
-
           <div class="toolbar-buttons">
             <button type="button" class="glass-action-sm ghost" id="edit-basket-btn">Edit Basket</button>
             <button type="button" class="glass-action-sm ghost" id="back-to-cam-btn">Camera</button>
           </div>
         </div>
-
-        <div class="pantry-caption" id="pantry-note" style="display:none;">
-          Allows uncaptured water, salt, pepper, oil, vinegar, spices, and herb garnishes.
-        </div>
-
         <div class="basket-chips" id="recipe-tags"></div>
         <div id="recipes-out">
           <div class="empty-card">Add ingredients in Camera or Basket, then select Find Recipes.</div>
@@ -1342,7 +710,7 @@
     </section>
   </main>
 
-  <nav class="floating-tab-dock" id="mobile-dock" aria-label="Primary Navigation">
+  <nav class="floating-tab-dock" id="mobile-dock">
     <span class="dock-thumb" aria-hidden="true"></span>
     <button type="button" class="dock-tab active" data-target="camera" data-index="0">Camera</button>
     <button type="button" class="dock-tab" data-target="basket" data-index="1">Basket (<span id="mob-count">0</span>)</button>
@@ -1358,13 +726,6 @@
 
     const FREE_LLM_ENDPOINT = 'https://text.pollinations.ai/openai';
 
-    window.addEventListener('pointermove', (e) => {
-      const xPct = ((e.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(1) + '%';
-      const yPct = ((e.clientY / Math.max(1, window.innerHeight)) * 100).toFixed(1) + '%';
-      document.documentElement.style.setProperty('--mx', xPct);
-      document.documentElement.style.setProperty('--my', yPct);
-    }, { passive: true });
-
     const video = document.getElementById('video');
     const canvas = document.getElementById('canvas');
     const cropCanvas = document.getElementById('crop-canvas');
@@ -1379,27 +740,24 @@
     const ocrReadout = document.getElementById('ocr-readout');
     const findBtn = document.getElementById('find-btn');
     const basketFindBtn = document.getElementById('basket-find-btn');
-    const installBtn = document.getElementById('install-btn');
     const camStatus = document.getElementById('cam-status');
     const modelDot = document.getElementById('model-dot');
     const modelText = document.getElementById('model-text');
     const backToCamBtn = document.getElementById('back-to-cam-btn');
     const editBasketBtn = document.getElementById('edit-basket-btn');
     const openBasketLink = document.getElementById('open-basket-link');
-    const adjustQtyBtn = document.getElementById('adjust-qty-btn');
     const recipeTags = document.getElementById('recipe-tags');
     const recipesOut = document.getElementById('recipes-out');
     const modeAllBtn = document.getElementById('mode-all-btn');
     const modeStrictBtn = document.getElementById('mode-strict-btn');
-    const pantryNote = document.getElementById('pantry-note');
     const logoGrid = document.getElementById('logo-grid');
     const desktopNav = document.getElementById('desktop-nav');
     const mobileDock = document.getElementById('mobile-dock');
 
     const TAB_INDEX = { camera: 0, basket: 1, recipes: 2 };
 
-    let classifier;
-    let detector;
+    // Open-ended image captioner: describes what the model actually sees without a preset food list
+    let captioner;
     let ocrWorker = null;
     let basket = [];
     let detectedOcrText = '';
@@ -1407,11 +765,31 @@
     let lastFetchedRecipes = [];
     let lastLlmRecipes = [];
     let recipeFilterMode = 'all';
-    let isAdjustingQuantities = false;
     let showingOverlay = false;
     let currentFacingMode = 'environment';
     let currentStream = null;
     let isMirrored = false;
+
+    const NON_FOOD_WORDS = new Set([
+      'table', 'counter', 'plate', 'bowl', 'cup', 'mug', 'glass', 'hand', 'hands',
+      'person', 'woman', 'man', 'finger', 'fingers', 'background', 'wall', 'floor',
+      'kitchen', 'cutting board', 'board', 'knife', 'fork', 'spoon', 'bag', 'box',
+      'package', 'wrapper', 'plastic', 'tray', 'dish', 'surface', 'photo', 'picture',
+      'close up', 'closeup', 'bunch', 'pile', 'group', 'set', 'piece', 'pieces'
+    ]);
+
+    const FOOD_KEYWORDS = [
+      'egg', 'tomato', 'potato', 'onion', 'garlic', 'carrot', 'broccoli', 'pepper',
+      'mushroom', 'lettuce', 'spinach', 'kale', 'cabbage', 'cucumber', 'corn',
+      'avocado', 'pineapple', 'banana', 'apple', 'lemon', 'lime', 'orange',
+      'strawberry', 'berry', 'berries', 'grape', 'grapes', 'mango', 'peach', 'pear',
+      'watermelon', 'melon', 'cherry', 'cherries', 'plum', 'kiwi',
+      'chicken', 'beef', 'steak', 'pork', 'bacon', 'ham', 'sausage', 'lamb',
+      'turkey', 'fish', 'salmon', 'tuna', 'shrimp', 'prawn', 'prawns', 'crab',
+      'cheese', 'milk', 'butter', 'cream', 'yogurt', 'bread', 'loaf', 'toast',
+      'pasta', 'noodle', 'noodles', 'rice', 'flour', 'oat', 'oats', 'bean', 'beans',
+      'chickpea', 'lentil', 'tofu', 'chocolate', 'herb', 'herbs', 'ginger', 'chili', 'chilli'
+    ];
 
     function syncClueInputs(val) {
       contextCluesText = val.trim();
@@ -1428,173 +806,6 @@
       syncClueInputs(basketClueInput.value);
       renderBasket();
     });
-
-    basketClueInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        syncClueInputs(basketClueInput.value);
-        renderBasket();
-      }
-    });
-
-    function setupMobileInstall() {
-      const iconSvg = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#007aff"/><circle cx="96" cy="96" r="46" fill="none" stroke="#ffffff" stroke-width="10"/></svg>');
-      const manifest = {
-        name: 'Mise en Place',
-        short_name: 'Mise en Place',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#f2f2f7',
-        theme_color: '#007aff',
-        icons: [{ src: `data:image/svg+xml,${iconSvg}`, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' }]
-      };
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
-      document.head.appendChild(manifestLink);
-
-      if ('serviceWorker' in navigator) {
-        const swCode = `
-          self.addEventListener('install', e => self.skipWaiting());
-          self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-          self.addEventListener('fetch', e => {
-            if (e.request.mode === 'navigate') {
-              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-            }
-          });
-        `;
-        navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }))).catch(() => {});
-      }
-
-      let deferredPrompt = null;
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.classList.add('visible');
-      });
-
-      installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.classList.remove('visible');
-      });
-    }
-    setupMobileInstall();
-
-    const FOOD_LOGOS = {
-      egg: `<svg viewBox="0 0 24 24"><path d="M12 3C8.5 3 6 8.2 6 13.5a6 6 0 0 0 12 0C18 8.2 15.5 3 12 3z"/></svg>`,
-      tomato: `<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 6c-1.5-2-4-2-5-1M12 6c1.5-2 4-2 5-1M12 6V3"/></svg>`,
-      potato: `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="5.5" transform="rotate(-18 12 12)"/><circle cx="9" cy="11" r="0.6"/><circle cx="14" cy="13" r="0.6"/></svg>`,
-      onion: `<svg viewBox="0 0 24 24"><path d="M12 4c-3 3-6 6-6 10a6 6 0 0 0 12 0c0-4-3-7-6-10z"/><path d="M12 4V2M12 20v2"/></svg>`,
-      garlic: `<svg viewBox="0 0 24 24"><path d="M12 3c-2 4-6 6-6 11a6 6 0 0 0 12 0c0-5-4-7-6-11z"/><path d="M12 3v17"/></svg>`,
-      carrot: `<svg viewBox="0 0 24 24"><path d="M16 8L6 18c-.8.8-.8 2 0 2.8.8.8 2 .8 2.8 0L18 10"/><path d="M15 5l4 4M17 3l4 4"/></svg>`,
-      broccoli: `<svg viewBox="0 0 24 24"><path d="M10 14v6h4v-6"/><path d="M7 14a3.5 3.5 0 0 1 0-7 4 4 0 0 1 10 0 3.5 3.5 0 0 1 0 7z"/></svg>`,
-      'bell pepper': `<svg viewBox="0 0 24 24"><path d="M8 7h8a3 3 0 0 1 3 3v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-6a3 3 0 0 1 3-3z"/><path d="M12 7V4c0-1 1-2 2-2"/></svg>`,
-      mushroom: `<svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0H4z"/><path d="M10 13v6a2 2 0 0 0 4 0v-6"/></svg>`,
-      lettuce: `<svg viewBox="0 0 24 24"><path d="M6 15c-2-3-1-8 3-9 2-2 6-2 8 0 4 1 5 6 3 9-2 4-12 4-14 0z"/><path d="M12 18v-8"/></svg>`,
-      cucumber: `<svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="3" transform="rotate(-25 12 12)"/></svg>`,
-      corn: `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="4" ry="7"/><path d="M8 13c-1 4 1 7 4 8 3-1 5-4 4-8"/></svg>`,
-      avocado: `<svg viewBox="0 0 24 24"><path d="M12 3c-3.5 0-6 5.5-6 11a6 6 0 0 0 12 0c0-5.5-2.5-11-6-11z"/><circle cx="12" cy="14" r="2.5"/></svg>`,
-      banana: `<svg viewBox="0 0 24 24"><path d="M5 17c5 2 11-1 13-9l2 1c-1 9-8 13-15 10z"/></svg>`,
-      apple: `<svg viewBox="0 0 24 24"><path d="M12 7c-3-2-7 0-7 5 0 4 3 8 7 8s7-4 7-8c0-5-4-7-7-5z"/><path d="M12 7V4c0-1 1-2 2-2"/></svg>`,
-      lemon: `<svg viewBox="0 0 24 24"><path d="M5 12c0-4 3-7 7-7s7 3 7 7-3 7-7 7-7-3-7-7z"/><path d="M3 12h2M19 12h2"/></svg>`,
-      orange: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v14M5 12h14"/></svg>`,
-      strawberry: `<svg viewBox="0 0 24 24"><path d="M7 8h10l-5 12z"/><path d="M9 8l3-3 3 3"/></svg>`,
-      chicken: `<svg viewBox="0 0 24 24"><path d="M14 5a5 5 0 0 1 5 5c0 3-3 5-6 6l-4 4-2-2 4-4c1-3 3-6 6-6z"/></svg>`,
-      beef: `<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="5"/><circle cx="9" cy="12" r="1.5"/></svg>`,
-      bacon: `<svg viewBox="0 0 24 24"><path d="M4 9c3-2 5 2 8 0s5 2 8 0M4 15c3-2 5 2 8 0s5 2 8 0"/></svg>`,
-      salmon: `<svg viewBox="0 0 24 24"><path d="M3 12c4-5 11-5 15 0-4 5-11 5-15 0z"/><path d="M18 12l3-3v6z"/></svg>`,
-      prawns: `<svg viewBox="0 0 24 24"><path d="M16 7a5 5 0 0 0-8 4c0 3 2 5 5 5h3"/></svg>`,
-      cheese: `<svg viewBox="0 0 24 24"><path d="M4 11l8-5 8 5v7H4z"/><circle cx="10" cy="14" r="1.2"/><circle cx="15" cy="13" r="1"/></svg>`,
-      milk: `<svg viewBox="0 0 24 24"><path d="M9 3h6l1 4v13H8V7z"/></svg>`,
-      bread: `<svg viewBox="0 0 24 24"><path d="M5 11a4 4 0 0 1 2-7h10a4 4 0 0 1 2 7v8H5z"/></svg>`,
-      pasta: `<svg viewBox="0 0 24 24"><path d="M4 13h16a6 6 0 0 1-12 0"/><path d="M6 9h12M7 6h10"/></svg>`,
-      rice: `<svg viewBox="0 0 24 24"><path d="M4 13h16a7 7 0 0 1-14 0z"/><path d="M7 13c1-3 9-3 10 0"/></svg>`,
-      chocolate: `<svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="1"/><path d="M12 4v16M6 9h12M6 14h12"/></svg>`,
-      default: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>`
-    };
-
-    function getLogoForIngredient(name) {
-      const key = name.toLowerCase().trim();
-      if (FOOD_LOGOS[key]) return FOOD_LOGOS[key];
-      for (const [k, svg] of Object.entries(FOOD_LOGOS)) {
-        if (k !== 'default' && (key.includes(k) || k.includes(key))) return svg;
-      }
-      return FOOD_LOGOS.default;
-    }
-
-    const PANTRY_ALLOWLIST = [
-      'water', 'ice', 'salt', 'sea salt', 'kosher salt', 'pepper', 'black pepper',
-      'white pepper', 'cayenne', 'paprika', 'smoked paprika', 'cumin', 'coriander',
-      'turmeric', 'cinnamon', 'nutmeg', 'cloves', 'cardamom', 'ginger powder',
-      'garlic powder', 'onion powder', 'chili powder', 'chilli powder', 'curry powder',
-      'oregano', 'thyme', 'rosemary', 'basil', 'parsley', 'cilantro', 'coriander leaves',
-      'mint', 'dill', 'chives', 'sage', 'bay leaf', 'bay leaves', 'tarragon',
-      'red pepper flakes', 'chili flakes', 'chilli flakes', 'seasoning', 'italian seasoning',
-      'garam masala', 'five spice', 'allspice', 'mustard seed', 'fennel seed',
-      'olive oil', 'vegetable oil', 'canola oil', 'sunflower oil', 'sesame oil',
-      'cooking spray', 'vinegar', 'balsamic vinegar', 'red wine vinegar', 'white vinegar',
-      'apple cider vinegar', 'lemon juice', 'lime juice', 'lemon zest', 'lime zest',
-      'sesame seeds', 'scallion', 'scallions', 'green onion', 'spring onion'
-    ];
-
-    function isPantryOrGarnish(ingredientName) {
-      const clean = ingredientName.toLowerCase().trim();
-      return PANTRY_ALLOWLIST.some(allowed =>
-        clean === allowed || clean.includes(allowed) || allowed.includes(clean)
-      );
-    }
-
-    const CANDIDATE_PROMPTS = [
-      { prompt: 'a photo of a tomato or tomatoes', ingredient: 'tomato' },
-      { prompt: 'a photo of a potato or potatoes', ingredient: 'potato' },
-      { prompt: 'a photo of an onion or onions', ingredient: 'onion' },
-      { prompt: 'a photo of garlic', ingredient: 'garlic' },
-      { prompt: 'a photo of a carrot or carrots', ingredient: 'carrot' },
-      { prompt: 'a photo of broccoli', ingredient: 'broccoli' },
-      { prompt: 'a photo of a bell pepper or peppers', ingredient: 'bell pepper' },
-      { prompt: 'a photo of mushrooms', ingredient: 'mushroom' },
-      { prompt: 'a photo of spinach or lettuce', ingredient: 'lettuce' },
-      { prompt: 'a photo of a cucumber', ingredient: 'cucumber' },
-      { prompt: 'a photo of corn', ingredient: 'corn' },
-      { prompt: 'a photo of an avocado', ingredient: 'avocado' },
-      { prompt: 'a photo of a banana or bananas', ingredient: 'banana' },
-      { prompt: 'a photo of an apple or apples', ingredient: 'apple' },
-      { prompt: 'a photo of a lemon or lime', ingredient: 'lemon' },
-      { prompt: 'a photo of an orange or oranges', ingredient: 'orange' },
-      { prompt: 'a photo of strawberries', ingredient: 'strawberry' },
-      { prompt: 'a photo of raw or cooked chicken', ingredient: 'chicken' },
-      { prompt: 'a photo of beef or steak', ingredient: 'beef' },
-      { prompt: 'a photo of pork or bacon', ingredient: 'bacon' },
-      { prompt: 'a photo of fish or salmon', ingredient: 'salmon' },
-      { prompt: 'a photo of shrimp or prawns', ingredient: 'prawns' },
-      { prompt: 'a photo of a single egg or eggshell', ingredient: 'egg' },
-      { prompt: 'a photo of cheese', ingredient: 'cheese' },
-      { prompt: 'a photo of milk or butter', ingredient: 'milk' },
-      { prompt: 'a photo of bread or loaf', ingredient: 'bread' },
-      { prompt: 'a photo of pasta or noodles', ingredient: 'pasta' },
-      { prompt: 'a photo of rice', ingredient: 'rice' },
-      { prompt: 'a photo of chocolate', ingredient: 'chocolate' },
-      { prompt: 'a non-food object or empty surface', ingredient: null }
-    ];
-
-    const LABEL_LIST = CANDIDATE_PROMPTS.map(c => c.prompt);
-    const PROMPT_TO_INGREDIENT = new Map(CANDIDATE_PROMPTS.map(c => [c.prompt, c.ingredient]));
-
-    const DETECTOR_FOOD_LABELS = [
-      'egg', 'tomato', 'potato', 'onion', 'garlic', 'carrot', 'broccoli',
-      'bell pepper', 'mushroom', 'lettuce', 'cucumber', 'corn', 'avocado',
-      'banana', 'apple', 'lemon', 'orange', 'strawberry', 'chicken',
-      'beef', 'bacon', 'salmon', 'shrimp', 'cheese', 'bread',
-      'pasta', 'rice', 'chocolate'
-    ];
-
-    function normalizeIngredientLabel(raw) {
-      const l = (raw || '').toLowerCase().trim();
-      if (l === 'shrimp') return 'prawns';
-      return l;
-    }
 
     function setTab(target) {
       document.body.classList.toggle('on-camera', target === 'camera');
@@ -1613,30 +824,16 @@
       }
     }
 
-    document.querySelectorAll('[data-target]').forEach(btn => {
-      btn.addEventListener('click', () => setTab(btn.dataset.target));
-    });
+    document.querySelectorAll('[data-target]').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.target)));
     backToCamBtn.addEventListener('click', () => setTab('camera'));
-    editBasketBtn.addEventListener('click', () => {
-      isAdjustingQuantities = true;
-      adjustQtyBtn.textContent = 'Done Editing';
-      renderBasket();
-      setTab('basket');
-    });
+    editBasketBtn.addEventListener('click', () => setTab('basket'));
     openBasketLink.addEventListener('click', () => setTab('basket'));
-
-    adjustQtyBtn.addEventListener('click', () => {
-      isAdjustingQuantities = !isAdjustingQuantities;
-      adjustQtyBtn.textContent = isAdjustingQuantities ? 'Done Editing' : 'Edit Quantities';
-      renderBasket();
-    });
 
     [modeAllBtn, modeStrictBtn].forEach(btn => {
       btn.addEventListener('click', () => {
         recipeFilterMode = btn.dataset.mode;
         modeAllBtn.classList.toggle('active', recipeFilterMode === 'all');
         modeStrictBtn.classList.toggle('active', recipeFilterMode === 'strict');
-        pantryNote.style.display = recipeFilterMode === 'strict' ? 'block' : 'none';
         renderRecipes();
       });
     });
@@ -1653,27 +850,8 @@
       stopCurrentStream();
 
       const constraintsList = [
-        {
-          video: {
-            facingMode: { ideal: facing },
-            aspectRatio: { ideal: 9 / 16 },
-            width: { ideal: 720 },
-            height: { ideal: 1280 }
-          },
-          audio: false
-        },
-        {
-          video: {
-            facingMode: facing,
-            width: { ideal: 720 },
-            height: { ideal: 1280 }
-          },
-          audio: false
-        },
-        {
-          video: { facingMode: facing },
-          audio: false
-        }
+        { video: { facingMode: { ideal: facing }, aspectRatio: { ideal: 9 / 16 }, width: { ideal: 720 }, height: { ideal: 1280 } }, audio: false },
+        { video: { facingMode: facing }, audio: false }
       ];
 
       let stream = null;
@@ -1681,9 +859,7 @@
         try {
           stream = await navigator.mediaDevices.getUserMedia(c);
           if (stream) break;
-        } catch {
-          // try fallback constraint
-        }
+        } catch {}
       }
 
       if (!stream) {
@@ -1706,8 +882,7 @@
     switchCamBtn.addEventListener('click', async () => {
       overlayCanvas.style.display = 'none';
       showingOverlay = false;
-      const nextFacing = currentFacingMode === 'environment' ? 'user' : 'environment';
-      await startCamera(nextFacing);
+      await startCamera(currentFacingMode === 'environment' ? 'user' : 'environment');
     });
 
     async function initOcr() {
@@ -1723,291 +898,64 @@
       if (!ocrWorker) return '';
       try {
         const { data } = await ocrWorker.recognize(dataUrl);
-        return (data?.text || '')
-          .replace(/\s+/g, ' ')
-          .trim()
-          .slice(0, 260);
+        return (data?.text || '').replace(/[^a-zA-Z0-9\s.,'-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
       } catch {
         return '';
       }
     }
 
-    function extractIngredientMentionsFromText(text) {
-      if (!text) return [];
-      const lower = text.toLowerCase();
-      const found = [];
-      for (const label of DETECTOR_FOOD_LABELS) {
-        const norm = normalizeIngredientLabel(label);
-        const re = new RegExp(`\\b(\\d+)?\\s*${label.replace(/\s+/g, '\\s+')}s?\\b`, 'i');
-        const m = lower.match(re);
-        if (m) {
-          const qty = m[1] ? Math.min(24, Math.max(1, parseInt(m[1], 10))) : 1;
-          found.push({ food: norm, qty });
-        }
-      }
-      return found;
-    }
-
     async function startModels() {
       try {
-        const [clipPipe, detPipe] = await Promise.all([
-          pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32'),
-          pipeline('zero-shot-object-detection', 'Xenova/owlvit-base-patch32')
-        ]);
-        classifier = clipPipe;
-        detector = detPipe;
+        captioner = await pipeline('image-to-text', 'Xenova/vit-gpt2-image-captioning');
         initOcr();
         modelDot.classList.add('ready');
         modelText.textContent = 'Ready';
-        if (currentStream) {
-          camStatus.textContent = 'Place ingredients or labels in the 9:16 frame and snap.';
-        }
+        if (currentStream) camStatus.textContent = 'Snap to see what the model thinks is there.';
         snapBtn.disabled = false;
       } catch {
         modelText.textContent = 'Offline';
-        camStatus.textContent = 'Could not load vision models. Check network connection.';
+        camStatus.textContent = 'Could not load caption model.';
       }
     }
 
-    async function classifyWithClip(dataUrl) {
-      const results = await classifier(dataUrl, LABEL_LIST);
-      const top = results[0];
-      if (!top) return null;
+    // Step 1: Ask the open-ended captioner what it thinks is in the image
+    // Step 2: Check which proposed items are food ingredients
+    function extractFoodFromCaption(captionText, ocrText = '') {
+      const combined = `${captionText} ${ocrText}`.toLowerCase();
+      const found = new Map();
 
-      const mapped = PROMPT_TO_INGREDIENT.get(top.label);
-      if (mapped) return mapped;
-
-      if (top.score < 0.65 && results[1]) {
-        return PROMPT_TO_INGREDIENT.get(results[1].label) || null;
-      }
-      return null;
-    }
-
-    function computeIoU(b1, b2) {
-      const ix = Math.max(0, Math.min(b1.xmax, b2.xmax) - Math.max(b1.xmin, b2.xmin));
-      const iy = Math.max(0, Math.min(b1.ymax, b2.ymax) - Math.max(b1.ymin, b2.ymin));
-      const inter = ix * iy;
-      const area1 = (b1.xmax - b1.xmin) * (b1.ymax - b1.ymin);
-      const area2 = (b2.xmax - b2.xmin) * (b2.ymax - b2.ymin);
-      return inter / Math.max(1e-6, area1 + area2 - inter);
-    }
-
-    function computeContainment(inner, outer) {
-      const ix = Math.max(0, Math.min(inner.xmax, outer.xmax) - Math.max(inner.xmin, outer.xmin));
-      const iy = Math.max(0, Math.min(inner.ymax, outer.ymax) - Math.max(inner.ymin, outer.ymin));
-      const inter = ix * iy;
-      const areaInner = Math.max(1e-6, (inner.xmax - inner.xmin) * (inner.ymax - inner.ymin));
-      return inter / areaInner;
-    }
-
-    function findForegroundBlobs(ctx, w, h) {
-      const imgData = ctx.getImageData(0, 0, w, h).data;
-      const borderSamples = [];
-      for (let x = 0; x < w; x += 2) {
-        for (const y of [2, h - 3]) {
-          const i = (y * w + x) * 4;
-          borderSamples.push([imgData[i], imgData[i + 1], imgData[i + 2]]);
-        }
-      }
-      for (let y = 0; y < h; y += 2) {
-        for (const x of [2, w - 3]) {
-          const i = (y * w + x) * 4;
-          borderSamples.push([imgData[i], imgData[i + 1], imgData[i + 2]]);
-        }
-      }
-      const bg = borderSamples.reduce(
-        (acc, c) => [acc[0] + c[0], acc[1] + c[1], acc[2] + c[2]],
-        [0, 0, 0]
-      ).map(v => v / Math.max(1, borderSamples.length));
-
-      const step = 3;
-      const gw = Math.floor(w / step);
-      const gh = Math.floor(h / step);
-      const mask = new Uint8Array(gw * gh);
-
-      for (let gy = 0; gy < gh; gy++) {
-        for (let gx = 0; gx < gw; gx++) {
-          const px = gx * step;
-          const py = gy * step;
-          const i = (py * w + px) * 4;
-          const dist = Math.hypot(imgData[i] - bg[0], imgData[i + 1] - bg[1], imgData[i + 2] - bg[2]);
-          if (dist > 34) mask[gy * gw + gx] = 1;
+      for (const kw of FOOD_KEYWORDS) {
+        const escaped = kw.replace(/\s+/g, '\\s+');
+        const match = combined.match(new RegExp(`\\b(\\d+|two|three|four|five|six)?\\s*${escaped}(?:es|s)?\\b`, 'i'));
+        if (match) {
+          const wordNum = { two: 2, three: 3, four: 4, five: 5, six: 6 };
+          const rawNum = match[1]?.toLowerCase();
+          const qty = rawNum ? (wordNum[rawNum] || Math.min(20, Math.max(1, parseInt(rawNum, 10) || 1))) : 1;
+          const normalized = kw === 'shrimp' || kw === 'prawn' ? 'prawns' : kw;
+          found.set(normalized, Math.max(found.get(normalized) || 0, qty));
         }
       }
 
-      const visited = new Uint8Array(gw * gh);
-      const blobs = [];
-      const minArea = gw * gh * 0.015;
-      const maxArea = gw * gh * 0.65;
-
-      for (let gy = 1; gy < gh - 1; gy++) {
-        for (let gx = 1; gx < gw - 1; gx++) {
-          const idx = gy * gw + gx;
-          if (!mask[idx] || visited[idx]) continue;
-
-          const queue = [idx];
-          visited[idx] = 1;
-          let count = 0;
-          let minX = gx, maxX = gx, minY = gy, maxY = gy;
-
-          while (queue.length) {
-            const cur = queue.pop();
-            const cx = cur % gw;
-            const cy = (cur / gw) | 0;
-            count++;
-            if (cx < minX) minX = cx;
-            if (cx > maxX) maxX = cx;
-            if (cy < minY) minY = cy;
-            if (cy > maxY) maxY = cy;
-
-            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-              const nx = cx + dx;
-              const ny = cy + dy;
-              if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
-              const nIdx = ny * gw + nx;
-              if (mask[nIdx] && !visited[nIdx]) {
-                visited[nIdx] = 1;
-                queue.push(nIdx);
-              }
-            }
-          }
-
-          if (count >= minArea && count <= maxArea) {
-            blobs.push({
-              xmin: Math.max(0, minX * step - 6),
-              ymin: Math.max(0, minY * step - 6),
-              xmax: Math.min(w, (maxX + 1) * step + 6),
-              ymax: Math.min(h, (maxY + 1) * step + 6)
-            });
+      // If no specific keyword matched, check clean noun tokens that aren't non-food objects
+      if (found.size === 0) {
+        const tokens = captionText
+          .toLowerCase()
+          .replace(/[^a-z\s]/g, ' ')
+          .split(/\s+/)
+          .filter(t => t.length > 2 && !NON_FOOD_WORDS.has(t));
+        for (const tok of tokens) {
+          const singular = tok.replace(/s$/, '');
+          if (FOOD_KEYWORDS.some(k => k.includes(singular) || singular.includes(k))) {
+            found.set(singular, 1);
+            break;
           }
         }
       }
-      return blobs;
+
+      return [...found.entries()].map(([label, count]) => ({ label, count }));
     }
 
-    async function detectAndCountMultipleItems(fullSourceCanvas, cropX, cropY, cropW, cropH, cropDataUrl) {
-      const rawDetections = await detector(cropDataUrl, DETECTOR_FOOD_LABELS, { threshold: 0.08 });
-
-      const validRaw = rawDetections.filter(d => {
-        const bw = d.box.xmax - d.box.xmin;
-        const bh = d.box.ymax - d.box.ymin;
-        const areaRatio = (bw * bh) / Math.max(1, cropW * cropH);
-        return !(bw > cropW * 0.88 && bh > cropH * 0.88) && areaRatio >= 0.01 && areaRatio <= 0.85;
-      });
-
-      const nonGroupBoxes = validRaw.filter((outer, i) => {
-        const children = validRaw.filter((inner, j) =>
-          i !== j &&
-          computeContainment(inner.box, outer.box) > 0.78 &&
-          ((inner.box.xmax - inner.box.xmin) * (inner.box.ymax - inner.box.ymin)) <
-          ((outer.box.xmax - outer.box.xmin) * (outer.box.ymax - outer.box.ymin)) * 0.65
-        );
-        return children.length < 2;
-      });
-
-      const uniqueBoxes = [];
-      for (const det of [...nonGroupBoxes].sort((a, b) => b.score - a.score)) {
-        if (!uniqueBoxes.some(u => computeIoU(u.box, det.box) > 0.42)) {
-          uniqueBoxes.push(det);
-        }
-      }
-
-      const itemCanvas = document.createElement('canvas');
-      itemCanvas.width = 224;
-      itemCanvas.height = 224;
-      const itemCtx = itemCanvas.getContext('2d');
-
-      const countedMap = new Map();
-      const labeledBoxes = [];
-
-      let candidateRegions = uniqueBoxes.map(d => ({ box: d.box, hint: d.label, score: d.score }));
-      if (candidateRegions.length <= 1) {
-        const blobs = findForegroundBlobs(cropCanvas.getContext('2d'), cropW, cropH);
-        if (blobs.length >= 2 && blobs.length <= 12) {
-          candidateRegions = blobs.map(b => ({ box: b, hint: null, score: 0.5 }));
-        }
-      }
-
-      for (const reg of candidateRegions.slice(0, 15)) {
-        const bx = Math.max(0, Math.floor(reg.box.xmin));
-        const by = Math.max(0, Math.floor(reg.box.ymin));
-        const bw = Math.max(16, Math.min(cropW - bx, Math.ceil(reg.box.xmax - reg.box.xmin)));
-        const bh = Math.max(16, Math.min(cropH - by, Math.ceil(reg.box.ymax - reg.box.ymin)));
-
-        itemCtx.clearRect(0, 0, 224, 224);
-        itemCtx.drawImage(fullSourceCanvas, cropX + bx, cropY + by, bw, bh, 0, 0, 224, 224);
-        const subUrl = itemCanvas.toDataURL('image/jpeg', 0.85);
-
-        const clipFood = await classifyWithClip(subUrl);
-        const food = clipFood || (reg.hint ? normalizeIngredientLabel(reg.hint) : null);
-
-        if (food) {
-          countedMap.set(food, (countedMap.get(food) || 0) + 1);
-          labeledBoxes.push({
-            food,
-            score: reg.score,
-            box: {
-              xmin: (cropX + bx) / fullSourceCanvas.width,
-              ymin: (cropY + by) / fullSourceCanvas.height,
-              xmax: (cropX + bx + bw) / fullSourceCanvas.width,
-              ymax: (cropY + by + bh) / fullSourceCanvas.height
-            }
-          });
-        }
-      }
-
-      if (countedMap.size === 0) {
-        const fallbackFood =
-          (await classifyWithClip(cropDataUrl)) ||
-          (await classifyWithClip(fullSourceCanvas.toDataURL('image/jpeg', 0.85)));
-        if (fallbackFood) {
-          countedMap.set(fallbackFood, 1);
-        }
-      }
-
-      return { countedMap, labeledBoxes };
-    }
-
-    function showSnapshotOverlay(fullSourceCanvas, labeledBoxes) {
-      const w = fullSourceCanvas.width;
-      const h = fullSourceCanvas.height;
-      overlayCanvas.width = w;
-      overlayCanvas.height = h;
-      const ctx = overlayCanvas.getContext('2d');
-      ctx.clearRect(0, 0, w, h);
-      ctx.drawImage(fullSourceCanvas, 0, 0, w, h);
-
-      labeledBoxes.forEach((item, idx) => {
-        const x = item.box.xmin * w;
-        const y = item.box.ymin * h;
-        const bw = (item.box.xmax - item.box.xmin) * w;
-        const bh = (item.box.ymax - item.box.ymin) * h;
-
-        ctx.strokeStyle = '#0a84ff';
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(x, y, bw, bh);
-
-        const label = `#${idx + 1} ${item.food}`;
-        ctx.font = '600 13px -apple-system, sans-serif';
-        const tw = ctx.measureText(label).width + 14;
-        ctx.fillStyle = 'rgba(10, 132, 255, 0.92)';
-        ctx.fillRect(x, Math.max(0, y - 22), tw, 22);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(label, x + 7, Math.max(15, y - 6));
-      });
-
-      overlayCanvas.style.display = 'block';
-      showingOverlay = true;
-    }
-
-    overlayCanvas.addEventListener('click', () => {
-      if (showingOverlay) {
-        overlayCanvas.style.display = 'none';
-        showingOverlay = false;
-      }
-    });
-
-    async function callFreeLlm(messages, maxTokens = 900) {
+    async function callFreeLlm(messages, maxTokens = 850) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 14000);
       try {
@@ -2015,12 +963,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           signal: controller.signal,
-          body: JSON.stringify({
-            model: 'openai',
-            messages,
-            max_tokens: maxTokens,
-            temperature: 0.4
-          })
+          body: JSON.stringify({ model: 'openai', messages, max_tokens: maxTokens, temperature: 0.35 })
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
@@ -2030,29 +973,12 @@
       }
     }
 
-    async function refineBasketWithFreeLlm(itemsList, ocrText, manualClue) {
-      const combinedContext = [ocrText, manualClue].filter(Boolean).join(' | ');
-      if (!combinedContext) return null;
-
-      try {
-        const reply = await callFreeLlm([
-          {
-            role: 'system',
-            content: 'You extract cooking context and ingredient corrections from OCR text and user clues. Return ONLY valid JSON with keys: "clues" (string[] short tags), "addOrAdjust" (array of {"name": string, "count": number}). No markdown.'
-          },
-          {
-            role: 'user',
-            content: `Current basket: ${JSON.stringify(itemsList)}\nOCR text: "${ocrText}"\nUser clue: "${manualClue}"`
-          }
-        ], 350);
-
-        const jsonMatch = reply.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) return null;
-        return JSON.parse(jsonMatch[0]);
-      } catch {
-        return null;
+    overlayCanvas.addEventListener('click', () => {
+      if (showingOverlay) {
+        overlayCanvas.style.display = 'none';
+        showingOverlay = false;
       }
-    }
+    });
 
     snapBtn.addEventListener('click', async () => {
       if (showingOverlay) {
@@ -2078,7 +1004,7 @@
         srcY = Math.round((rawH - srcH) / 2);
       }
 
-      const scale = Math.min(1, 540 / srcW);
+      const scale = Math.min(1, 720 / srcW);
       const w = Math.round(srcW * scale);
       const h = Math.round(srcH * scale);
 
@@ -2093,80 +1019,55 @@
       ctx.drawImage(video, srcX, srcY, srcW, srcH, 0, 0, w, h);
       ctx.restore();
 
-      const cw = Math.round(w * 0.86);
-      const ch = Math.round(h * 0.86);
+      const cw = Math.round(w * 0.88);
+      const ch = Math.round(h * 0.88);
       const cx = Math.round((w - cw) / 2);
       const cy = Math.round((h - ch) / 2);
 
       cropCanvas.width = cw;
       cropCanvas.height = ch;
       cropCanvas.getContext('2d').drawImage(canvas, cx, cy, cw, ch, 0, 0, cw, ch);
-      const cropUrl = cropCanvas.toDataURL('image/jpeg', 0.9);
+      const cropUrl = cropCanvas.toDataURL('image/jpeg', 0.92);
 
       snapBtn.disabled = true;
-      camStatus.textContent = 'Scanning items and reading text clues...';
+      camStatus.textContent = 'Asking model what it sees & checking for food...';
 
       try {
-        const [{ countedMap, labeledBoxes }, ocrText] = await Promise.all([
-          detectAndCountMultipleItems(canvas, cx, cy, cw, ch, cropUrl),
+        const [capOut, ocrText] = await Promise.all([
+          captioner(cropUrl),
           extractTextFromImage(cropUrl)
         ]);
 
-        if (ocrText) {
-          detectedOcrText = ocrText;
-          ocrReadout.innerHTML = `<strong>Read Text:</strong> ${ocrText}`;
-          const textMentions = extractIngredientMentionsFromText(ocrText);
-          for (const m of textMentions) {
-            if (!countedMap.has(m.food)) {
-              countedMap.set(m.food, m.qty);
-            }
+        const captionText = Array.isArray(capOut) ? (capOut[0]?.generated_text || '') : '';
+        if (ocrText) detectedOcrText = ocrText;
+
+        ocrReadout.innerHTML = `<strong>Model Thinks:</strong> ${captionText || 'nothing clear'}${ocrText ? ` · <strong>Text:</strong> ${ocrText}` : ''}`;
+
+        const foodItems = extractFoodFromCaption(captionText, detectedOcrText);
+
+        // Show captured snapshot overlay
+        overlayCanvas.width = w;
+        overlayCanvas.height = h;
+        const oCtx = overlayCanvas.getContext('2d');
+        oCtx.clearRect(0, 0, w, h);
+        oCtx.drawImage(canvas, 0, 0, w, h);
+        overlayCanvas.style.display = 'block';
+        showingOverlay = true;
+
+        if (foodItems.length > 0) {
+          for (const item of foodItems) {
+            const existing = basket.find(x => x.label === item.label);
+            if (existing) existing.count += item.count;
+            else basket.push({ id: Date.now() + Math.random(), label: item.label, count: item.count });
           }
-        }
-
-        if (countedMap.size > 0) {
-          for (const [food, qty] of countedMap.entries()) {
-            const existing = basket.find(x => x.label === food);
-            if (existing) {
-              existing.count += qty;
-            } else {
-              basket.push({ id: Date.now() + Math.random(), label: food, count: qty });
-            }
-          }
-
-          if (labeledBoxes.length > 0) {
-            showSnapshotOverlay(canvas, labeledBoxes);
-          }
-
-          const clueHint = contextClueInput.value.trim();
-          if (clueHint) syncClueInputs(clueHint);
-
-          const llmRefinement = await refineBasketWithFreeLlm(
-            basket.map(b => ({ label: b.label, count: b.count })),
-            detectedOcrText,
-            contextCluesText
-          );
-
-          if (llmRefinement?.clues?.length) {
-            const merged = new Set([
-              ...contextCluesText.split(',').map(s => s.trim()).filter(Boolean),
-              ...llmRefinement.clues.map(s => String(s).trim()).filter(Boolean)
-            ]);
-            syncClueInputs([...merged].slice(0, 6).join(', '));
-          }
-
-          renderBasket();
-          const totalInPhoto = [...countedMap.values()].reduce((acc, n) => acc + n, 0);
-          const summary = [...countedMap.entries()].map(([f, q]) => `${q}× ${f}`).join(', ');
-          camStatus.innerHTML = `<strong>Added ${totalInPhoto}:</strong> ${summary}${labeledBoxes.length ? ' · tap photo to resume' : ''}`;
-        } else if (detectedOcrText || contextClueInput.value.trim()) {
           if (contextClueInput.value.trim()) syncClueInputs(contextClueInput.value);
           renderBasket();
-          camStatus.textContent = 'Text context saved. Add or snap ingredients to find recipes.';
+          camStatus.innerHTML = `<strong>Food Found:</strong> ${foodItems.map(i => `${i.count}× ${i.label}`).join(', ')} · tap photo to resume`;
         } else {
-          camStatus.textContent = 'No ingredients or text recognized. Add manually in Basket.';
+          camStatus.textContent = `Saw "${captionText || 'non-food'}" — not a food ingredient. Tap photo to resume.`;
         }
       } catch {
-        camStatus.textContent = 'Scan failed. Try again.';
+        camStatus.textContent = 'Could not analyze image. Try again.';
       }
 
       snapBtn.disabled = false;
@@ -2180,17 +1081,12 @@
     function addStaple() {
       const raw = typeInput.value.trim().toLowerCase();
       if (!raw) return;
-
       const match = raw.match(/^(\d+)\s+(.+)$/);
       const qty = match ? Math.max(1, parseInt(match[1], 10)) : Math.max(1, parseInt(qtyInput.value, 10) || 1);
-      const val = (match ? match[2] : raw).replace(/s$/, '');
-
+      const val = (match ? match[2] : raw).trim();
       const existing = basket.find(x => x.label === val);
-      if (existing) {
-        existing.count += qty;
-      } else {
-        basket.push({ id: Date.now() + Math.random(), label: val, count: qty });
-      }
+      if (existing) existing.count += qty;
+      else basket.push({ id: Date.now() + Math.random(), label: val, count: qty });
       typeInput.value = '';
       qtyInput.value = '1';
       renderBasket();
@@ -2202,28 +1098,20 @@
       basket = [];
       detectedOcrText = '';
       syncClueInputs('');
-      ocrReadout.innerHTML = `<strong>Text Clues:</strong> Point camera at labels, cartons, or notes when snapping.`;
-      isAdjustingQuantities = false;
-      adjustQtyBtn.textContent = 'Edit Quantities';
+      ocrReadout.innerHTML = `<strong>Model Readout:</strong> Waiting for snapshot...`;
       renderBasket();
     });
 
     function renderBasket() {
-      const basketCount = document.getElementById('basket-count');
-      const deskCount = document.getElementById('desk-count');
-      const mobCount = document.getElementById('mob-count');
-      const inlineCount = document.getElementById('inline-count');
-
       const totalPieces = basket.reduce((sum, item) => sum + item.count, 0);
-      basketCount.textContent = totalPieces;
-      deskCount.textContent = totalPieces;
-      mobCount.textContent = totalPieces;
-      inlineCount.textContent = totalPieces;
+      document.getElementById('basket-count').textContent = totalPieces;
+      document.getElementById('desk-count').textContent = totalPieces;
+      document.getElementById('mob-count').textContent = totalPieces;
+      document.getElementById('inline-count').textContent = totalPieces;
 
       const btnText = `Find Recipes (${basket.length})`;
       findBtn.textContent = btnText;
       basketFindBtn.textContent = btnText;
-
       findBtn.disabled = basket.length === 0;
       basketFindBtn.disabled = basket.length === 0;
       clearBtn.style.display = (basket.length > 0 || detectedOcrText || contextCluesText) ? 'inline-flex' : 'none';
@@ -2236,115 +1124,52 @@
       logoGrid.innerHTML = '';
       basket.forEach(item => {
         const card = document.createElement('div');
-        card.className = `ingredient-tile${isAdjustingQuantities ? ' editing' : ''}`;
-
-        const qtyDisplay = isAdjustingQuantities
-          ? `<input type="number" class="step-direct" min="1" max="99" value="${item.count}" aria-label="Quantity for ${item.label}" />`
-          : `<span class="step-num">${item.count}</span>`;
-
+        card.className = 'ingredient-tile';
         card.innerHTML = `
-          <button type="button" class="delete-circle" title="Remove ${item.label}" aria-label="Remove ${item.label}">&times;</button>
-          <div class="symbol-well" aria-hidden="true">${getLogoForIngredient(item.label)}</div>
+          <button type="button" class="delete-circle" title="Remove ${item.label}">&times;</button>
           <div class="ingredient-label">${item.label}</div>
           <div class="glass-stepper">
-            <button type="button" class="step-circle dec-btn" aria-label="Decrease ${item.label}">&minus;</button>
-            ${qtyDisplay}
-            <button type="button" class="step-circle inc-btn" aria-label="Increase ${item.label}">+</button>
+            <button type="button" class="step-circle dec-btn">&minus;</button>
+            <span class="step-num">${item.count}</span>
+            <button type="button" class="step-circle inc-btn">+</button>
           </div>
         `;
-
-        if (isAdjustingQuantities) {
-          const directInput = card.querySelector('.step-direct');
-          directInput.addEventListener('change', () => {
-            const val = parseInt(directInput.value, 10);
-            if (!val || val < 1) {
-              basket = basket.filter(x => x.id !== item.id);
-            } else {
-              item.count = Math.min(99, val);
-            }
-            renderBasket();
-          });
-        }
-
         card.querySelector('.dec-btn').addEventListener('click', () => {
-          if (item.count > 1) {
-            item.count -= 1;
-          } else {
-            basket = basket.filter(x => x.id !== item.id);
-          }
+          if (item.count > 1) item.count -= 1;
+          else basket = basket.filter(x => x.id !== item.id);
           renderBasket();
         });
-
         card.querySelector('.inc-btn').addEventListener('click', () => {
           item.count += 1;
           renderBasket();
         });
-
         card.querySelector('.delete-circle').addEventListener('click', () => {
           basket = basket.filter(x => x.id !== item.id);
           renderBasket();
         });
-
         logoGrid.appendChild(card);
       });
     }
 
     async function generateLlmRecipes(basketItems, ocrText, clueText) {
       const formattedItems = basketItems.map(i => `${i.count}x ${i.label}`).join(', ');
-      const contextLine = [clueText && `Context clues: ${clueText}`, ocrText && `OCR text from camera: ${ocrText}`]
-        .filter(Boolean)
-        .join('\n');
-
+      const contextLine = [clueText && `Context clues: ${clueText}`, ocrText && `OCR text: ${ocrText}`].filter(Boolean).join('\n');
       try {
         const reply = await callFreeLlm([
-          {
-            role: 'system',
-            content: 'You are a practical chef assistant. Given available basket ingredients and text/context clues, suggest 2 concise, realistic recipes. Return ONLY a JSON array of objects with fields: "title" (string), "meta" (string like "15 min · One-Pan"), "ingredients" (array of {"name": string, "measure": string}), "steps" (string with numbered steps). No markdown.'
-          },
-          {
-            role: 'user',
-            content: `Available ingredients: ${formattedItems}\n${contextLine || 'No extra context clues.'}`
-          }
-        ], 900);
-
+          { role: 'system', content: 'Suggest 2 realistic recipes from the given ingredients and context. Return ONLY a JSON array of objects with "title", "meta", "ingredients" (array of {"name","measure"}), and "steps". No markdown.' },
+          { role: 'user', content: `Ingredients: ${formattedItems}\n${contextLine || ''}` }
+        ], 850);
         const arrMatch = reply.match(/\[[\s\S]*\]/);
         if (!arrMatch) return [];
         const parsed = JSON.parse(arrMatch[0]);
         if (!Array.isArray(parsed)) return [];
-
-        const uniqueFoods = [...new Set(basketItems.map(x => x.label))];
-        return parsed.slice(0, 3).map((r) => {
-          const ings = Array.isArray(r.ingredients) ? r.ingredients : [];
-          const missingSubstantial = [];
-          const parsedIngs = ings.map((ing) => {
-            const name = String(ing?.name || '').trim();
-            const measure = String(ing?.measure || '').trim();
-            const lower = name.toLowerCase();
-            const inBasket = uniqueFoods.some(f => lower.includes(f) || f.includes(lower));
-            const isPantry = !inBasket && isPantryOrGarnish(lower);
-            if (!inBasket && !isPantry && name) missingSubstantial.push(name);
-            return {
-              text: `${measure} ${name}`.trim(),
-              status: inBasket ? 'have' : isPantry ? 'pantry' : 'need'
-            };
-          });
-
-          const matched = uniqueFoods.filter(f =>
-            parsedIngs.some(p => p.text.toLowerCase().includes(f)) ||
-            String(r.steps || '').toLowerCase().includes(f)
-          );
-
-          return {
-            isLlm: true,
-            title: String(r.title || 'Chef Context Recipe'),
-            meta: String(r.meta || 'Free LLM · Context-Aware'),
-            matched,
-            parsedIngs,
-            missingSubstantial,
-            isStrictMatch: missingSubstantial.length === 0,
-            steps: String(r.steps || '')
-          };
-        });
+        return parsed.slice(0, 3).map(r => ({
+          isLlm: true,
+          title: String(r.title || 'Recipe'),
+          meta: String(r.meta || 'Free LLM'),
+          parsedIngs: Array.isArray(r.ingredients) ? r.ingredients.map(i => `${i.measure || ''} ${i.name || ''}`.trim()) : [],
+          steps: String(r.steps || '')
+        }));
       } catch {
         return [];
       }
@@ -2357,29 +1182,21 @@
       if (currentClue) syncClueInputs(currentClue);
 
       setTab('recipes');
-      const clueChips = [
-        contextCluesText ? `<span class="glass-chip clue">Clue: ${contextCluesText}</span>` : '',
-        detectedOcrText ? `<span class="glass-chip clue">OCR: ${detectedOcrText.slice(0, 42)}${detectedOcrText.length > 42 ? '…' : ''}</span>` : ''
-      ].filter(Boolean).join('');
-
       recipeTags.innerHTML = [
         ...basket.map(f => `<span class="glass-chip">${f.count}&times; ${f.label}</span>`),
-        clueChips
+        contextCluesText ? `<span class="glass-chip clue">Clue: ${contextCluesText}</span>` : ''
       ].join('');
 
-      recipesOut.innerHTML = `<div class="empty-card">Finding recipes with free LLM &amp; recipe database for ${uniqueFoods.join(', ')}...</div>`;
+      recipesOut.innerHTML = `<div class="empty-card">Finding recipes...</div>`;
 
       try {
         const mealScores = new Map();
         const [llmResults] = await Promise.all([
           generateLlmRecipes(basket, detectedOcrText, contextCluesText),
           Promise.all(uniqueFoods.map(async (food) => {
-            let res = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${encodeURIComponent(food)}`);
-            let data = await res.json();
-            if (!data.meals) {
-              res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(food)}`);
-              data = await res.json();
-            }
+            const q = food.includes('beef') ? 'beef' : food;
+            const res = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${encodeURIComponent(q)}`);
+            const data = await res.json();
             if (data.meals) {
               data.meals.forEach(m => {
                 if (!mealScores.has(m.idMeal)) mealScores.set(m.idMeal, { id: m.idMeal, matched: new Set() });
@@ -2390,58 +1207,18 @@
         ]);
 
         lastLlmRecipes = llmResults;
-
-        if (!mealScores.size) {
-          lastFetchedRecipes = [];
-          renderRecipes();
-          return;
-        }
-
-        const top = [...mealScores.values()]
-          .sort((a, b) => b.matched.size - a.matched.size)
-          .slice(0, 12);
-
+        const top = [...mealScores.values()].sort((a, b) => b.matched.size - a.matched.size).slice(0, 8);
         const detailed = await Promise.all(top.map(async (entry) => {
           const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${entry.id}`);
           const d = await res.json();
           return { meal: d.meals[0], matched: [...entry.matched] };
         }));
 
-        lastFetchedRecipes = detailed.map(({ meal, matched }) => {
-          const parsedIngs = [];
-          const missingSubstantial = [];
-
-          for (let i = 1; i <= 20; i++) {
-            const rawIng = meal[`strIngredient${i}`];
-            const rawMeas = meal[`strMeasure${i}`];
-            if (!rawIng || !rawIng.trim()) continue;
-
-            const name = rawIng.trim();
-            const measure = rawMeas ? rawMeas.trim() : '';
-            const lower = name.toLowerCase();
-
-            const inBasket = uniqueFoods.some(f => lower.includes(f) || f.includes(lower));
-            const isPantry = !inBasket && isPantryOrGarnish(lower);
-
-            if (!inBasket && !isPantry) {
-              missingSubstantial.push(name);
-            }
-
-            parsedIngs.push({
-              text: `${measure} ${name}`.trim(),
-              status: inBasket ? 'have' : isPantry ? 'pantry' : 'need'
-            });
-          }
-
-          return {
-            isLlm: false,
-            meal,
-            matched,
-            parsedIngs,
-            missingSubstantial,
-            isStrictMatch: missingSubstantial.length === 0
-          };
-        });
+        lastFetchedRecipes = detailed.map(({ meal, matched }) => ({
+          isLlm: false,
+          meal,
+          matched
+        }));
 
         renderRecipes();
       } catch {
@@ -2454,75 +1231,45 @@
     basketFindBtn.addEventListener('click', searchRecipes);
 
     function renderRecipes() {
-      const uniqueFoods = [...new Set(basket.map(x => x.label))];
-      const combined = [...lastLlmRecipes, ...lastFetchedRecipes];
-      const visible = recipeFilterMode === 'strict'
-        ? combined.filter(r => r.isStrictMatch)
-        : combined;
-
-      if (!visible.length) {
-        recipesOut.innerHTML = recipeFilterMode === 'strict'
-          ? `<div class="empty-card">No recipes match with only your basket and pantry staples. Switch to Allow Extra Ingredients or add more items.</div>`
-          : `<div class="empty-card">No recipes matched those ingredients.</div>`;
+      const items = [...lastLlmRecipes, ...lastFetchedRecipes];
+      if (!items.length) {
+        recipesOut.innerHTML = `<div class="empty-card">No recipes found for those ingredients yet.</div>`;
         return;
       }
 
-      recipesOut.innerHTML = visible.map((item) => {
-        const { matched, parsedIngs, missingSubstantial, isStrictMatch } = item;
-        const rows = parsedIngs.map(ing => {
-          const tag = ing.status === 'have'
-            ? ' — in basket'
-            : ing.status === 'pantry'
-              ? ' — pantry'
-              : ' — needed';
-          return `<li class="${ing.status}">${ing.text}${tag}</li>`;
-        }).join('');
-
-        const statusBadge = isStrictMatch
-          ? `<span class="pill-ok">Ready with basket + staples</span>`
-          : `<span class="pill-warn">Needs ${missingSubstantial.length}: ${missingSubstantial.slice(0, 3).join(', ')}${missingSubstantial.length > 3 ? '...' : ''}</span>`;
-
+      recipesOut.innerHTML = items.map(item => {
         if (item.isLlm) {
           return `
             <article class="recipe-row-card llm-card">
               <div class="recipe-header">
                 <div class="llm-badge-avatar">AI</div>
                 <div>
-                  <div class="pill-badges">
-                    <span class="pill-llm">Free LLM · Context Match</span>
-                    ${matched.length ? `<span class="pill-ok">Uses ${matched.join(', ')}</span>` : ''}
-                    ${statusBadge}
-                  </div>
+                  <div class="pill-badges"><span class="pill-llm">Free LLM</span></div>
                   <h3 class="recipe-title">${item.title}</h3>
                   <div class="recipe-sub">${item.meta}</div>
                 </div>
               </div>
               <details open>
                 <summary>Ingredients &amp; Steps</summary>
-                <ul class="ing-bullets">${rows}</ul>
+                <ul class="ing-bullets">${item.parsedIngs.map(x => `<li>${x}</li>`).join('')}</ul>
                 <div class="steps-copy">${item.steps}</div>
               </details>
             </article>
           `;
         }
-
-        const { meal } = item;
+        const { meal, matched } = item;
         return `
           <article class="recipe-row-card">
             <div class="recipe-header">
               <img class="recipe-thumb" src="${meal.strMealThumb}" alt="${meal.strMeal}" />
               <div>
-                <div class="pill-badges">
-                  <span class="pill-ok">Matches ${matched.length}/${uniqueFoods.length}: ${matched.join(', ')}</span>
-                  ${statusBadge}
-                </div>
+                <div class="pill-badges"><span class="pill-ok">Matches: ${matched.join(', ')}</span></div>
                 <h3 class="recipe-title">${meal.strMeal}</h3>
                 <div class="recipe-sub">${meal.strCategory} · ${meal.strArea}</div>
               </div>
             </div>
             <details>
-              <summary>Ingredients &amp; Steps</summary>
-              <ul class="ing-bullets">${rows}</ul>
+              <summary>Steps</summary>
               <div class="steps-copy">${meal.strInstructions}</div>
             </details>
           </article>
