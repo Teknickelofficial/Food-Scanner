@@ -27,6 +27,8 @@
       --green-soft: rgba(52, 199, 89, 0.14);
       --orange: #ff9500;
       --orange-soft: rgba(255, 149, 0, 0.14);
+      --purple: #af52de;
+      --purple-soft: rgba(175, 82, 222, 0.14);
       --red: #ff3b30;
 
       --glass-surface: rgba(255, 255, 255, 0.62);
@@ -68,6 +70,8 @@
         --green-soft: rgba(48, 209, 88, 0.18);
         --orange: #ff9f0a;
         --orange-soft: rgba(255, 159, 10, 0.18);
+        --purple: #bf5af2;
+        --purple-soft: rgba(191, 90, 242, 0.2);
         --red: #ff453a;
 
         --glass-surface: rgba(28, 28, 30, 0.58);
@@ -366,7 +370,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 9 / 16;
-      max-height: min(68dvh, 660px);
+      max-height: min(64dvh, 620px);
       background: #0a0a0c;
       overflow: hidden;
       margin: 0 auto;
@@ -453,9 +457,48 @@
       padding: clamp(12px, 2.5vw, 16px);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       background: var(--bg-elevated);
       border-top: 0.5px solid var(--separator);
+    }
+
+    .context-clue-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      background: var(--bg-fill-secondary);
+      border: 0.5px solid var(--separator);
+    }
+
+    .context-clue-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--label);
+      font-family: inherit;
+      font-size: 0.8125rem;
+    }
+
+    .context-clue-input:focus {
+      outline: none;
+    }
+
+    .ocr-readout {
+      font-size: 0.75rem;
+      color: var(--label-secondary);
+      background: var(--bg-fill-secondary);
+      border-radius: 12px;
+      padding: 7px 10px;
+      border: 0.5px solid var(--separator);
+      line-height: 1.35;
+    }
+
+    .ocr-readout strong {
+      color: var(--label);
     }
 
     .status-row {
@@ -584,7 +627,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .composer-qty {
@@ -842,6 +885,12 @@
       text-transform: capitalize;
     }
 
+    .glass-chip.clue {
+      text-transform: none;
+      color: var(--purple);
+      background: var(--purple-soft);
+    }
+
     .recipe-row-card {
       background: var(--bg-canvas);
       border: 0.5px solid var(--separator);
@@ -852,6 +901,10 @@
     }
 
     .recipe-row-card:hover { transform: translateY(-1px); }
+
+    .recipe-row-card.llm-card {
+      border-color: rgba(175, 82, 222, 0.32);
+    }
 
     .recipe-header {
       display: flex;
@@ -865,6 +918,21 @@
       border-radius: 16px;
       object-fit: cover;
       border: 0.5px solid var(--separator);
+      flex-shrink: 0;
+    }
+
+    .llm-badge-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border: 0.5px solid rgba(175, 82, 222, 0.3);
       flex-shrink: 0;
     }
 
@@ -889,6 +957,15 @@
       font-weight: 600;
       color: var(--orange);
       background: var(--orange-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .pill-llm {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--purple);
+      background: var(--purple-soft);
       padding: 2px 9px;
       border-radius: 999px;
     }
@@ -996,7 +1073,6 @@
     .dock-tab:active { transform: scale(0.93); }
     .dock-tab.active { color: var(--label); }
 
-    /* Mobile & Tablet Layout + Clean Button Spacing */
     @media (max-width: 859px) {
       :root {
         --dock-clear: calc(144px + var(--safe-bottom));
@@ -1016,7 +1092,7 @@
 
       .camera-frame {
         aspect-ratio: 9 / 16;
-        max-height: min(54dvh, 460px);
+        max-height: min(50dvh, 420px);
       }
 
       .camera-dock {
@@ -1024,7 +1100,6 @@
         gap: 10px;
       }
 
-      /* Keep two clean side-by-side buttons with consistent spacing on mobile */
       .dock-actions {
         position: fixed;
         left: 50%;
@@ -1141,16 +1216,16 @@
       <h1 class="app-title">Mise en Place</h1>
       <nav class="desktop-segmented" id="desktop-nav" aria-label="Sections">
         <span class="seg-thumb" aria-hidden="true"></span>
-        <button class="seg-tab active" data-target="camera" data-index="0">Camera</button>
-        <button class="seg-tab" data-target="basket" data-index="1">
+        <button type="button" class="seg-tab active" data-target="camera" data-index="0">Camera</button>
+        <button type="button" class="seg-tab" data-target="basket" data-index="1">
           Basket <span class="count-pill" id="desk-count">0</span>
         </button>
-        <button class="seg-tab" data-target="recipes" data-index="2">Recipes</button>
+        <button type="button" class="seg-tab" data-target="recipes" data-index="2">Recipes</button>
       </nav>
     </div>
 
     <div class="topbar-right">
-      <button class="glass-action-sm ghost install-pill" id="install-btn">Install</button>
+      <button type="button" class="glass-action-sm ghost install-pill" id="install-btn">Install</button>
       <div class="status-chip" role="status" aria-live="polite">
         <span class="status-led" id="model-dot"></span>
         <span id="model-text">Loading</span>
@@ -1167,7 +1242,7 @@
             <video id="video" autoplay playsinline muted></video>
             <canvas id="overlay-canvas" title="Tap photo to resume camera"></canvas>
             <div class="glass-reticle">
-              <span class="reticle-glass-tag">9:16 · Space items inside frame</span>
+              <span class="reticle-glass-tag">9:16 · Items &amp; labels</span>
             </div>
             <button type="button" class="switch-cam-btn" id="switch-cam-btn" aria-label="Switch camera">
               <span id="cam-facing-label">Back Cam</span>
@@ -1176,8 +1251,19 @@
           </div>
 
           <div class="camera-dock">
+            <div class="context-clue-box">
+              <input
+                type="text"
+                class="context-clue-input"
+                id="context-clue-input"
+                placeholder="Context clue (e.g. quick dinner, spicy, dairy-free, 2 servings)"
+              />
+            </div>
+            <div class="ocr-readout" id="ocr-readout">
+              <strong>Text Clues:</strong> Point camera at labels, cartons, or notes when snapping.
+            </div>
             <div class="status-row">
-              <span id="cam-status">Starting 9:16 camera and vision models...</span>
+              <span id="cam-status">Starting 9:16 camera, OCR &amp; vision models...</span>
               <button type="button" class="inline-link" id="open-basket-link">Basket (<span id="inline-count">0</span>)</button>
             </div>
             <div class="dock-actions">
@@ -1205,6 +1291,16 @@
           <input type="number" class="composer-qty" id="qty-input" min="1" max="99" value="1" aria-label="Quantity" />
           <input type="text" class="composer-input" id="type-input" placeholder="Add ingredient (e.g. 3 eggs, garlic, onion)" />
           <button type="button" class="glass-btn glass-btn-secondary" id="add-btn">Add</button>
+        </div>
+
+        <div class="composer-bar">
+          <input
+            type="text"
+            class="composer-input"
+            id="basket-clue-input"
+            placeholder="Add context note (e.g. high protein, 15 min, one-pan, no oven)"
+          />
+          <button type="button" class="glass-btn glass-btn-secondary" id="save-clue-btn">Set Clue</button>
         </div>
 
         <div class="basket-grid" id="logo-grid">
@@ -1260,6 +1356,8 @@
     import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
     env.allowLocalModels = false;
 
+    const FREE_LLM_ENDPOINT = 'https://text.pollinations.ai/openai';
+
     window.addEventListener('pointermove', (e) => {
       const xPct = ((e.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(1) + '%';
       const yPct = ((e.clientY / Math.max(1, window.innerHeight)) * 100).toFixed(1) + '%';
@@ -1275,6 +1373,10 @@
     const snapBtn = document.getElementById('snap-btn');
     const switchCamBtn = document.getElementById('switch-cam-btn');
     const camFacingLabel = document.getElementById('cam-facing-label');
+    const contextClueInput = document.getElementById('context-clue-input');
+    const basketClueInput = document.getElementById('basket-clue-input');
+    const saveClueBtn = document.getElementById('save-clue-btn');
+    const ocrReadout = document.getElementById('ocr-readout');
     const findBtn = document.getElementById('find-btn');
     const basketFindBtn = document.getElementById('basket-find-btn');
     const installBtn = document.getElementById('install-btn');
@@ -1298,14 +1400,41 @@
 
     let classifier;
     let detector;
+    let ocrWorker = null;
     let basket = [];
+    let detectedOcrText = '';
+    let contextCluesText = '';
     let lastFetchedRecipes = [];
+    let lastLlmRecipes = [];
     let recipeFilterMode = 'all';
     let isAdjustingQuantities = false;
     let showingOverlay = false;
     let currentFacingMode = 'environment';
     let currentStream = null;
     let isMirrored = false;
+
+    function syncClueInputs(val) {
+      contextCluesText = val.trim();
+      contextClueInput.value = contextCluesText;
+      basketClueInput.value = contextCluesText;
+    }
+
+    contextClueInput.addEventListener('input', () => {
+      contextCluesText = contextClueInput.value;
+      basketClueInput.value = contextCluesText;
+    });
+
+    saveClueBtn.addEventListener('click', () => {
+      syncClueInputs(basketClueInput.value);
+      renderBasket();
+    });
+
+    basketClueInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        syncClueInputs(basketClueInput.value);
+        renderBasket();
+      }
+    });
 
     function setupMobileInstall() {
       const iconSvg = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#007aff"/><circle cx="96" cy="96" r="46" fill="none" stroke="#ffffff" stroke-width="10"/></svg>');
@@ -1581,6 +1710,44 @@
       await startCamera(nextFacing);
     });
 
+    async function initOcr() {
+      try {
+        const mod = await import('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.esm.min.js');
+        ocrWorker = await mod.createWorker('eng');
+      } catch {
+        ocrWorker = null;
+      }
+    }
+
+    async function extractTextFromImage(dataUrl) {
+      if (!ocrWorker) return '';
+      try {
+        const { data } = await ocrWorker.recognize(dataUrl);
+        return (data?.text || '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 260);
+      } catch {
+        return '';
+      }
+    }
+
+    function extractIngredientMentionsFromText(text) {
+      if (!text) return [];
+      const lower = text.toLowerCase();
+      const found = [];
+      for (const label of DETECTOR_FOOD_LABELS) {
+        const norm = normalizeIngredientLabel(label);
+        const re = new RegExp(`\\b(\\d+)?\\s*${label.replace(/\s+/g, '\\s+')}s?\\b`, 'i');
+        const m = lower.match(re);
+        if (m) {
+          const qty = m[1] ? Math.min(24, Math.max(1, parseInt(m[1], 10))) : 1;
+          found.push({ food: norm, qty });
+        }
+      }
+      return found;
+    }
+
     async function startModels() {
       try {
         const [clipPipe, detPipe] = await Promise.all([
@@ -1589,10 +1756,11 @@
         ]);
         classifier = clipPipe;
         detector = detPipe;
+        initOcr();
         modelDot.classList.add('ready');
         modelText.textContent = 'Ready';
         if (currentStream) {
-          camStatus.textContent = 'Place ingredients inside the 9:16 guide and snap.';
+          camStatus.textContent = 'Place ingredients or labels in the 9:16 frame and snap.';
         }
         snapBtn.disabled = false;
       } catch {
@@ -1839,6 +2007,53 @@
       }
     });
 
+    async function callFreeLlm(messages, maxTokens = 900) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 14000);
+      try {
+        const res = await fetch(FREE_LLM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            model: 'openai',
+            messages,
+            max_tokens: maxTokens,
+            temperature: 0.4
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        return data?.choices?.[0]?.message?.content || '';
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function refineBasketWithFreeLlm(itemsList, ocrText, manualClue) {
+      const combinedContext = [ocrText, manualClue].filter(Boolean).join(' | ');
+      if (!combinedContext) return null;
+
+      try {
+        const reply = await callFreeLlm([
+          {
+            role: 'system',
+            content: 'You extract cooking context and ingredient corrections from OCR text and user clues. Return ONLY valid JSON with keys: "clues" (string[] short tags), "addOrAdjust" (array of {"name": string, "count": number}). No markdown.'
+          },
+          {
+            role: 'user',
+            content: `Current basket: ${JSON.stringify(itemsList)}\nOCR text: "${ocrText}"\nUser clue: "${manualClue}"`
+          }
+        ], 350);
+
+        const jsonMatch = reply.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) return null;
+        return JSON.parse(jsonMatch[0]);
+      } catch {
+        return null;
+      }
+    }
+
     snapBtn.addEventListener('click', async () => {
       if (showingOverlay) {
         overlayCanvas.style.display = 'none';
@@ -1852,7 +2067,6 @@
       const rawW = video.videoWidth || 720;
       const rawH = video.videoHeight || 1280;
 
-      // Normalize captured frame to a true 9:16 portrait crop
       let srcX = 0, srcY = 0, srcW = rawW, srcH = rawH;
       const targetRatio = 9 / 16;
       const actualRatio = rawW / rawH;
@@ -1890,12 +2104,24 @@
       const cropUrl = cropCanvas.toDataURL('image/jpeg', 0.9);
 
       snapBtn.disabled = true;
-      camStatus.textContent = 'Counting items...';
+      camStatus.textContent = 'Scanning items and reading text clues...';
 
       try {
-        const { countedMap, labeledBoxes } = await detectAndCountMultipleItems(
-          canvas, cx, cy, cw, ch, cropUrl
-        );
+        const [{ countedMap, labeledBoxes }, ocrText] = await Promise.all([
+          detectAndCountMultipleItems(canvas, cx, cy, cw, ch, cropUrl),
+          extractTextFromImage(cropUrl)
+        ]);
+
+        if (ocrText) {
+          detectedOcrText = ocrText;
+          ocrReadout.innerHTML = `<strong>Read Text:</strong> ${ocrText}`;
+          const textMentions = extractIngredientMentionsFromText(ocrText);
+          for (const m of textMentions) {
+            if (!countedMap.has(m.food)) {
+              countedMap.set(m.food, m.qty);
+            }
+          }
+        }
 
         if (countedMap.size > 0) {
           for (const [food, qty] of countedMap.entries()) {
@@ -1911,12 +2137,33 @@
             showSnapshotOverlay(canvas, labeledBoxes);
           }
 
+          const clueHint = contextClueInput.value.trim();
+          if (clueHint) syncClueInputs(clueHint);
+
+          const llmRefinement = await refineBasketWithFreeLlm(
+            basket.map(b => ({ label: b.label, count: b.count })),
+            detectedOcrText,
+            contextCluesText
+          );
+
+          if (llmRefinement?.clues?.length) {
+            const merged = new Set([
+              ...contextCluesText.split(',').map(s => s.trim()).filter(Boolean),
+              ...llmRefinement.clues.map(s => String(s).trim()).filter(Boolean)
+            ]);
+            syncClueInputs([...merged].slice(0, 6).join(', '));
+          }
+
           renderBasket();
           const totalInPhoto = [...countedMap.values()].reduce((acc, n) => acc + n, 0);
           const summary = [...countedMap.entries()].map(([f, q]) => `${q}× ${f}`).join(', ');
           camStatus.innerHTML = `<strong>Added ${totalInPhoto}:</strong> ${summary}${labeledBoxes.length ? ' · tap photo to resume' : ''}`;
+        } else if (detectedOcrText || contextClueInput.value.trim()) {
+          if (contextClueInput.value.trim()) syncClueInputs(contextClueInput.value);
+          renderBasket();
+          camStatus.textContent = 'Text context saved. Add or snap ingredients to find recipes.';
         } else {
-          camStatus.textContent = 'No ingredients recognized. Add manually in Basket.';
+          camStatus.textContent = 'No ingredients or text recognized. Add manually in Basket.';
         }
       } catch {
         camStatus.textContent = 'Scan failed. Try again.';
@@ -1953,6 +2200,9 @@
 
     clearBtn.addEventListener('click', () => {
       basket = [];
+      detectedOcrText = '';
+      syncClueInputs('');
+      ocrReadout.innerHTML = `<strong>Text Clues:</strong> Point camera at labels, cartons, or notes when snapping.`;
       isAdjustingQuantities = false;
       adjustQtyBtn.textContent = 'Edit Quantities';
       renderBasket();
@@ -1976,7 +2226,7 @@
 
       findBtn.disabled = basket.length === 0;
       basketFindBtn.disabled = basket.length === 0;
-      clearBtn.style.display = basket.length > 0 ? 'inline-flex' : 'none';
+      clearBtn.style.display = (basket.length > 0 || detectedOcrText || contextCluesText) ? 'inline-flex' : 'none';
 
       if (basket.length === 0) {
         logoGrid.innerHTML = `<div class="empty-card">No ingredients yet. Snap items in Camera or add them above.</div>`;
@@ -2039,42 +2289,117 @@
       });
     }
 
+    async function generateLlmRecipes(basketItems, ocrText, clueText) {
+      const formattedItems = basketItems.map(i => `${i.count}x ${i.label}`).join(', ');
+      const contextLine = [clueText && `Context clues: ${clueText}`, ocrText && `OCR text from camera: ${ocrText}`]
+        .filter(Boolean)
+        .join('\n');
+
+      try {
+        const reply = await callFreeLlm([
+          {
+            role: 'system',
+            content: 'You are a practical chef assistant. Given available basket ingredients and text/context clues, suggest 2 concise, realistic recipes. Return ONLY a JSON array of objects with fields: "title" (string), "meta" (string like "15 min · One-Pan"), "ingredients" (array of {"name": string, "measure": string}), "steps" (string with numbered steps). No markdown.'
+          },
+          {
+            role: 'user',
+            content: `Available ingredients: ${formattedItems}\n${contextLine || 'No extra context clues.'}`
+          }
+        ], 900);
+
+        const arrMatch = reply.match(/\[[\s\S]*\]/);
+        if (!arrMatch) return [];
+        const parsed = JSON.parse(arrMatch[0]);
+        if (!Array.isArray(parsed)) return [];
+
+        const uniqueFoods = [...new Set(basketItems.map(x => x.label))];
+        return parsed.slice(0, 3).map((r) => {
+          const ings = Array.isArray(r.ingredients) ? r.ingredients : [];
+          const missingSubstantial = [];
+          const parsedIngs = ings.map((ing) => {
+            const name = String(ing?.name || '').trim();
+            const measure = String(ing?.measure || '').trim();
+            const lower = name.toLowerCase();
+            const inBasket = uniqueFoods.some(f => lower.includes(f) || f.includes(lower));
+            const isPantry = !inBasket && isPantryOrGarnish(lower);
+            if (!inBasket && !isPantry && name) missingSubstantial.push(name);
+            return {
+              text: `${measure} ${name}`.trim(),
+              status: inBasket ? 'have' : isPantry ? 'pantry' : 'need'
+            };
+          });
+
+          const matched = uniqueFoods.filter(f =>
+            parsedIngs.some(p => p.text.toLowerCase().includes(f)) ||
+            String(r.steps || '').toLowerCase().includes(f)
+          );
+
+          return {
+            isLlm: true,
+            title: String(r.title || 'Chef Context Recipe'),
+            meta: String(r.meta || 'Free LLM · Context-Aware'),
+            matched,
+            parsedIngs,
+            missingSubstantial,
+            isStrictMatch: missingSubstantial.length === 0,
+            steps: String(r.steps || '')
+          };
+        });
+      } catch {
+        return [];
+      }
+    }
+
     async function searchRecipes() {
       if (!basket.length) return;
       const uniqueFoods = [...new Set(basket.map(x => x.label))];
+      const currentClue = (basketClueInput.value || contextClueInput.value || contextCluesText).trim();
+      if (currentClue) syncClueInputs(currentClue);
 
       setTab('recipes');
-      recipeTags.innerHTML = basket
-        .map(f => `<span class="glass-chip">${f.count}&times; ${f.label}</span>`)
-        .join('');
-      recipesOut.innerHTML = `<div class="empty-card">Searching recipes for ${uniqueFoods.join(', ')}...</div>`;
+      const clueChips = [
+        contextCluesText ? `<span class="glass-chip clue">Clue: ${contextCluesText}</span>` : '',
+        detectedOcrText ? `<span class="glass-chip clue">OCR: ${detectedOcrText.slice(0, 42)}${detectedOcrText.length > 42 ? '…' : ''}</span>` : ''
+      ].filter(Boolean).join('');
+
+      recipeTags.innerHTML = [
+        ...basket.map(f => `<span class="glass-chip">${f.count}&times; ${f.label}</span>`),
+        clueChips
+      ].join('');
+
+      recipesOut.innerHTML = `<div class="empty-card">Finding recipes with free LLM &amp; recipe database for ${uniqueFoods.join(', ')}...</div>`;
 
       try {
         const mealScores = new Map();
-        await Promise.all(uniqueFoods.map(async (food) => {
-          let res = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${encodeURIComponent(food)}`);
-          let data = await res.json();
-          if (!data.meals) {
-            res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(food)}`);
-            data = await res.json();
-          }
-          if (data.meals) {
-            data.meals.forEach(m => {
-              if (!mealScores.has(m.idMeal)) mealScores.set(m.idMeal, { id: m.idMeal, matched: new Set() });
-              mealScores.get(m.idMeal).matched.add(food);
-            });
-          }
-        }));
+        const [llmResults] = await Promise.all([
+          generateLlmRecipes(basket, detectedOcrText, contextCluesText),
+          Promise.all(uniqueFoods.map(async (food) => {
+            let res = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${encodeURIComponent(food)}`);
+            let data = await res.json();
+            if (!data.meals) {
+              res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(food)}`);
+              data = await res.json();
+            }
+            if (data.meals) {
+              data.meals.forEach(m => {
+                if (!mealScores.has(m.idMeal)) mealScores.set(m.idMeal, { id: m.idMeal, matched: new Set() });
+                mealScores.get(m.idMeal).matched.add(food);
+              });
+            }
+          }))
+        ]);
+
+        lastLlmRecipes = llmResults;
 
         if (!mealScores.size) {
           lastFetchedRecipes = [];
-          recipesOut.innerHTML = `<div class="empty-card">No recipes matched those ingredients.</div>`;
+          renderRecipes();
           return;
         }
 
         const top = [...mealScores.values()]
           .sort((a, b) => b.matched.size - a.matched.size)
-          .slice(0, 14);
+          .slice(0, 12);
 
         const detailed = await Promise.all(top.map(async (entry) => {
           const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${entry.id}`);
@@ -2109,6 +2434,7 @@
           }
 
           return {
+            isLlm: false,
             meal,
             matched,
             parsedIngs,
@@ -2119,7 +2445,8 @@
 
         renderRecipes();
       } catch {
-        recipesOut.innerHTML = `<div class="empty-card">Network error loading recipes.</div>`;
+        lastFetchedRecipes = [];
+        renderRecipes();
       }
     }
 
@@ -2128,18 +2455,20 @@
 
     function renderRecipes() {
       const uniqueFoods = [...new Set(basket.map(x => x.label))];
+      const combined = [...lastLlmRecipes, ...lastFetchedRecipes];
       const visible = recipeFilterMode === 'strict'
-        ? lastFetchedRecipes.filter(r => r.isStrictMatch)
-        : lastFetchedRecipes;
+        ? combined.filter(r => r.isStrictMatch)
+        : combined;
 
       if (!visible.length) {
         recipesOut.innerHTML = recipeFilterMode === 'strict'
           ? `<div class="empty-card">No recipes match with only your basket and pantry staples. Switch to Allow Extra Ingredients or add more items.</div>`
-          : `<div class="empty-card">No recipes to display.</div>`;
+          : `<div class="empty-card">No recipes matched those ingredients.</div>`;
         return;
       }
 
-      recipesOut.innerHTML = visible.map(({ meal, matched, parsedIngs, missingSubstantial, isStrictMatch }) => {
+      recipesOut.innerHTML = visible.map((item) => {
+        const { matched, parsedIngs, missingSubstantial, isStrictMatch } = item;
         const rows = parsedIngs.map(ing => {
           const tag = ing.status === 'have'
             ? ' — in basket'
@@ -2153,6 +2482,31 @@
           ? `<span class="pill-ok">Ready with basket + staples</span>`
           : `<span class="pill-warn">Needs ${missingSubstantial.length}: ${missingSubstantial.slice(0, 3).join(', ')}${missingSubstantial.length > 3 ? '...' : ''}</span>`;
 
+        if (item.isLlm) {
+          return `
+            <article class="recipe-row-card llm-card">
+              <div class="recipe-header">
+                <div class="llm-badge-avatar">AI</div>
+                <div>
+                  <div class="pill-badges">
+                    <span class="pill-llm">Free LLM · Context Match</span>
+                    ${matched.length ? `<span class="pill-ok">Uses ${matched.join(', ')}</span>` : ''}
+                    ${statusBadge}
+                  </div>
+                  <h3 class="recipe-title">${item.title}</h3>
+                  <div class="recipe-sub">${item.meta}</div>
+                </div>
+              </div>
+              <details open>
+                <summary>Ingredients &amp; Steps</summary>
+                <ul class="ing-bullets">${rows}</ul>
+                <div class="steps-copy">${item.steps}</div>
+              </details>
+            </article>
+          `;
+        }
+
+        const { meal } = item;
         return `
           <article class="recipe-row-card">
             <div class="recipe-header">
