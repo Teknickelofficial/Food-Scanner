@@ -11,7 +11,6 @@
   <title>Mise en Place</title>
   <style>
     :root {
-      /* Apple Semantic System Colors */
       --bg-canvas: #f2f2f7;
       --bg-elevated: #ffffff;
       --bg-grouped: #ffffff;
@@ -30,7 +29,6 @@
       --orange-soft: rgba(255, 149, 0, 0.14);
       --red: #ff3b30;
 
-      /* Liquid Glass Material Tokens (Optical Translucency + Specular Rim) */
       --glass-surface: rgba(255, 255, 255, 0.62);
       --glass-surface-elevated: rgba(255, 255, 255, 0.84);
       --glass-specular-border: rgba(255, 255, 255, 0.82);
@@ -38,21 +36,18 @@
       --glass-shadow: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
       --glass-blur: blur(26px) saturate(185%) brightness(1.03);
 
-      /* Pointer coordinates for dynamic glass sheen */
       --mx: 50%;
       --my: 20%;
 
-      /* Mass-spring curves */
       --spring-snappy: cubic-bezier(0.2, 1.24, 0.34, 1);
       --spring-gentle: cubic-bezier(0.25, 1.12, 0.35, 1);
       --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
 
-      /* Safe areas & responsive sizing */
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
-      --dock-clear: calc(82px + var(--safe-bottom));
+      --dock-clear: calc(84px + var(--safe-bottom));
     }
 
     @media (prefers-color-scheme: dark) {
@@ -102,7 +97,6 @@
       overflow-x: clip;
     }
 
-    /* Ambient chromatic fields beneath glass so translucency has real optical depth */
     .ambient-field {
       position: fixed;
       inset: 0;
@@ -151,19 +145,6 @@
       100% { transform: translate3d(24px, -18px, 0) scale(1.06); }
     }
 
-    /* Liquid Glass surface with pointer-reactive specular highlight */
-    .liquid-glass {
-      position: relative;
-      background:
-        radial-gradient(280px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.24), transparent 68%),
-        var(--glass-surface);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-specular-border);
-      box-shadow: var(--glass-shadow), var(--glass-rim);
-    }
-
-    /* Top Header Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -172,7 +153,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       background: var(--glass-surface);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
@@ -189,13 +170,12 @@
     .app-title {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+      font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
       font-weight: 700;
       letter-spacing: -0.025em;
       white-space: nowrap;
     }
 
-    /* Desktop Segmented Liquid Glass Capsule with Sliding Thumb */
     .desktop-segmented {
       position: relative;
       display: none;
@@ -276,9 +256,9 @@
     .status-chip {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       min-height: 34px;
-      padding: 0 12px;
+      padding: 0 11px;
       border-radius: 999px;
       font-size: 0.8125rem;
       font-weight: 500;
@@ -303,7 +283,7 @@
     .glass-action-sm {
       appearance: none;
       min-height: 36px;
-      padding: 0 14px;
+      padding: 0 13px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 0.8125rem;
@@ -313,10 +293,12 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      white-space: nowrap;
       transition: transform 0.32s var(--spring-snappy), background-color 0.2s var(--ease-apple), opacity 0.2s var(--ease-apple);
     }
 
-    .glass-action-sm:active { transform: scale(0.94); }
+    .glass-action-sm:active:not(:disabled) { transform: scale(0.94); }
+    .glass-action-sm:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .glass-action-sm.ghost {
       background: var(--glass-surface);
@@ -336,7 +318,6 @@
     .install-pill { display: none; }
     .install-pill.visible { display: inline-flex; }
 
-    /* Fluid Responsive Stage */
     .stage-container {
       position: relative;
       z-index: 1;
@@ -346,7 +327,6 @@
       padding: clamp(14px, 3vw, 28px) calc(14px + var(--safe-right)) var(--dock-clear) calc(14px + var(--safe-left));
     }
 
-    /* Spring-damped view transitions */
     .view-section { display: none; }
     .view-section.active {
       display: block;
@@ -367,10 +347,10 @@
       letter-spacing: -0.025em;
     }
 
-    /* CAMERA STAGE */
+    /* CAMERA STAGE: 9:16 Portrait Aspect Ratio */
     .camera-shell {
       width: 100%;
-      max-width: 720px;
+      max-width: 420px;
       margin: 0 auto;
     }
 
@@ -385,11 +365,11 @@
     .camera-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
-      max-height: min(62dvh, 540px);
-      min-height: 240px;
+      aspect-ratio: 9 / 16;
+      max-height: min(68dvh, 660px);
       background: #0a0a0c;
       overflow: hidden;
+      margin: 0 auto;
     }
 
     video, #overlay-canvas {
@@ -401,8 +381,6 @@
       display: block;
     }
 
-    video { transform: scaleX(-1); }
-
     #overlay-canvas {
       display: none;
       cursor: pointer;
@@ -410,7 +388,7 @@
 
     .glass-reticle {
       position: absolute;
-      inset: clamp(8%, 11%, 12%);
+      inset: 7% 6%;
       border-radius: 22px;
       border: 1.5px dashed rgba(255, 255, 255, 0.56);
       pointer-events: none;
@@ -433,35 +411,33 @@
       box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.4);
     }
 
-    .flip-cam-btn {
+    .switch-cam-btn {
       position: absolute;
       top: 10px;
       right: 10px;
-      z-index: 5;
+      z-index: 4;
       appearance: none;
       min-height: 36px;
       padding: 0 12px;
       border-radius: 999px;
       border: 0.5px solid rgba(255, 255, 255, 0.34);
-      background: rgba(20, 20, 24, 0.58);
+      background: rgba(20, 20, 24, 0.56);
       backdrop-filter: blur(18px) saturate(175%);
       -webkit-backdrop-filter: blur(18px) saturate(175%);
-      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.42), 0 6px 18px rgba(0, 0, 0, 0.25);
       color: #ffffff;
       font-family: inherit;
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.28s var(--spring-snappy), background-color 0.2s var(--ease-apple);
+      cursor: pointer;
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.4), 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s var(--spring-snappy), background-color 0.2s var(--ease-apple);
     }
 
-    .flip-cam-btn:active {
-      transform: scale(0.92);
-    }
+    .switch-cam-btn:active:not(:disabled) { transform: scale(0.93); }
+    .switch-cam-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .shutter-flash {
       position: absolute;
@@ -474,10 +450,10 @@
     .shutter-flash.on { opacity: 0.72; }
 
     .camera-dock {
-      padding: clamp(14px, 2.5vw, 18px);
+      padding: clamp(12px, 2.5vw, 16px);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       background: var(--bg-elevated);
       border-top: 0.5px solid var(--separator);
     }
@@ -486,11 +462,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.9375rem;
+      gap: 10px;
+      font-size: 0.875rem;
       color: var(--label-secondary);
       min-height: 24px;
+    }
+
+    .status-row > span:first-child {
+      flex: 1;
+      min-width: 0;
     }
 
     .status-row strong {
@@ -505,8 +485,10 @@
       padding: 4px 2px;
       color: var(--accent);
       font-family: inherit;
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
     }
     .inline-link:hover { text-decoration: underline; }
@@ -514,19 +496,19 @@
     .dock-actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
-    /* Tactile Liquid Glass Buttons */
     .glass-btn {
       appearance: none;
-      min-height: 48px;
-      padding: 0 20px;
+      min-height: 46px;
+      padding: 0 16px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 0.9375rem;
       font-weight: 600;
       letter-spacing: -0.015em;
+      white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -574,7 +556,6 @@
       transform: scale(0.95);
     }
 
-    /* GROUPED SURFACE PANELS (BASKET & RECIPES) */
     .surface-panel {
       background: var(--bg-elevated);
       border: 0.5px solid var(--separator);
@@ -587,7 +568,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
@@ -601,12 +582,13 @@
 
     .composer-bar {
       display: flex;
+      align-items: center;
       gap: 8px;
       margin-bottom: 20px;
     }
 
     .composer-qty {
-      width: 68px;
+      width: 64px;
       min-height: 44px;
       padding: 0 8px;
       border-radius: 14px;
@@ -618,6 +600,7 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       text-align: center;
+      flex-shrink: 0;
     }
 
     .composer-input {
@@ -796,18 +779,16 @@
       justify-content: flex-end;
     }
 
-    /* RECIPES VIEW */
     .filter-capsule {
       position: relative;
       display: inline-grid;
       grid-template-columns: repeat(2, auto);
-      gap: 2px;
+      gap: 4px;
       padding: 4px;
       border-radius: 999px;
       background: var(--bg-fill);
       border: 0.5px solid var(--glass-specular-border);
       box-shadow: var(--glass-rim);
-      margin-bottom: 14px;
     }
 
     .filter-seg {
@@ -821,7 +802,7 @@
       font-size: 0.8125rem;
       font-weight: 600;
       min-height: 34px;
-      padding: 0 15px;
+      padding: 0 14px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -954,14 +935,13 @@
       color: var(--label);
     }
 
-    /* Floating Liquid Glass Bottom Pill Bar (Mobile & Tablet) */
     .floating-tab-dock {
       position: fixed;
       left: 50%;
       bottom: calc(12px + var(--safe-bottom));
       transform: translateX(-50%);
       width: min(440px, calc(100% - 24px - var(--safe-left) - var(--safe-right)));
-      height: 58px;
+      height: 56px;
       padding: 4px;
       border-radius: 999px;
       display: grid;
@@ -1016,59 +996,51 @@
     .dock-tab:active { transform: scale(0.93); }
     .dock-tab.active { color: var(--label); }
 
-    /* Breakpoints: Small Mobile (<520px), Tablet/Mobile (<860px), Desktop (>=860px) */
-
-    /* Mobile & Tablet Bottom-Anchored Controls */
+    /* Mobile & Tablet Layout + Clean Button Spacing */
     @media (max-width: 859px) {
       :root {
-        --dock-clear: calc(176px + var(--safe-bottom));
+        --dock-clear: calc(144px + var(--safe-bottom));
       }
 
       .stage-container {
-        padding: 12px calc(18px + var(--safe-right)) var(--dock-clear) calc(18px + var(--safe-left));
+        padding: 12px calc(12px + var(--safe-right)) var(--dock-clear) calc(12px + var(--safe-left));
       }
 
       .camera-shell {
         max-width: 340px;
-        margin: 0 auto;
       }
 
       .camera-card {
-        border-radius: 24px;
+        border-radius: 22px;
       }
 
-      /* True 9:16 portrait camera frame sized cleanly so controls stay visible */
       .camera-frame {
         aspect-ratio: 9 / 16;
-        width: 100%;
-        height: auto;
-        max-height: min(58dvh, 480px);
-        min-height: 280px;
+        max-height: min(54dvh, 460px);
       }
 
       .camera-dock {
-        padding: 12px 14px;
-        gap: 8px;
+        padding: 12px;
+        gap: 10px;
       }
 
-      /* Spacious floating glass bar for Snap & Count and Find Recipes */
+      /* Keep two clean side-by-side buttons with consistent spacing on mobile */
       .dock-actions {
         position: fixed;
         left: 50%;
-        bottom: calc(84px + var(--safe-bottom));
+        bottom: calc(76px + var(--safe-bottom));
         transform: translateX(-50%);
-        width: min(460px, calc(100% - 36px - var(--safe-left) - var(--safe-right)));
+        width: min(440px, calc(100% - 24px - var(--safe-left) - var(--safe-right)));
         z-index: 28;
-        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-        padding: 10px 14px;
-        border-radius: 28px;
+        gap: 10px;
+        padding: 6px;
+        border-radius: 999px;
         background: var(--glass-surface-elevated);
         backdrop-filter: blur(26px) saturate(190%);
         -webkit-backdrop-filter: blur(26px) saturate(190%);
         border: 1px solid var(--glass-specular-border);
-        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18), var(--glass-rim);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16), var(--glass-rim);
       }
 
       body:not(.on-camera) .dock-actions {
@@ -1076,13 +1048,10 @@
       }
 
       .dock-actions .glass-btn {
-        width: 100%;
-        min-height: 46px;
-        padding: 0 14px;
+        min-height: 42px;
+        padding: 0 12px;
         font-size: 0.875rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        gap: 6px;
       }
 
       .surface-panel {
@@ -1090,64 +1059,42 @@
         padding: 16px 14px;
       }
 
+      .composer-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .composer-input {
+        flex: 1 1 160px;
+      }
+
+      .composer-bar .glass-btn {
+        min-height: 44px;
+        padding: 0 16px;
+      }
+
       .panel-footer-bar {
-        position: sticky;
-        bottom: calc(80px + var(--safe-bottom));
-        background: linear-gradient(to top, var(--bg-elevated) 78%, transparent);
+        margin-top: 16px;
         padding-top: 12px;
-        z-index: 10;
       }
 
       .panel-footer-bar .glass-btn {
         width: 100%;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .stage-container {
-        padding: 10px calc(18px + var(--safe-right)) var(--dock-clear) calc(18px + var(--safe-left));
-      }
-      .camera-shell {
-        max-width: min(300px, calc(100vw - 36px));
-      }
-      .camera-frame {
-        aspect-ratio: 9 / 16;
-        max-height: min(54dvh, 430px);
-        min-height: 260px;
-      }
-      .dock-actions {
-        width: calc(100% - 36px - var(--safe-left) - var(--safe-right));
-        gap: 14px;
-        padding: 10px 12px;
-        border-radius: 26px;
-      }
-      .dock-actions .glass-btn {
-        font-size: 0.8125rem;
-        padding: 0 10px;
         min-height: 44px;
       }
-      .recipe-header { align-items: flex-start; }
-      .status-chip span:last-child { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     }
 
     @media (max-width: 390px) {
-      .camera-shell {
-        max-width: min(270px, calc(100vw - 36px));
-      }
-      .dock-actions {
-        gap: 12px;
-        padding: 8px 10px;
-      }
-      .dock-actions .glass-btn {
-        font-size: 0.75rem;
-        padding: 0 8px;
-      }
       .dock-tab {
         font-size: 0.75rem;
       }
       .status-chip {
         padding: 0 9px;
         font-size: 0.75rem;
+      }
+      .dock-actions .glass-btn {
+        font-size: 0.8125rem;
+        padding: 0 10px;
       }
     }
 
@@ -1166,9 +1113,11 @@
       .stage-container {
         max-width: 1140px;
       }
-      .camera-shell {
-        max-width: 780px;
-      }
+    }
+
+    @media (max-width: 520px) {
+      .recipe-header { align-items: flex-start; }
+      .status-chip span:last-child { max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1215,31 +1164,25 @@
       <div class="camera-shell">
         <div class="camera-card">
           <div class="camera-frame">
-            <video id="video" autoplay playsinline></video>
+            <video id="video" autoplay playsinline muted></video>
             <canvas id="overlay-canvas" title="Tap photo to resume camera"></canvas>
             <div class="glass-reticle">
-              <span class="reticle-glass-tag">Space items inside frame</span>
+              <span class="reticle-glass-tag">9:16 · Space items inside frame</span>
             </div>
-            <button type="button" class="flip-cam-btn" id="flip-cam-btn" aria-label="Switch front or back camera" title="Switch front or back camera">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>
-                <path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"/>
-                <polyline points="17 2 20 5 17 8"/>
-                <polyline points="7 22 4 19 7 16"/>
-              </svg>
-              <span id="flip-cam-label">Flip</span>
+            <button type="button" class="switch-cam-btn" id="switch-cam-btn" aria-label="Switch camera">
+              <span id="cam-facing-label">Back Cam</span>
             </button>
             <div class="shutter-flash" id="flash"></div>
           </div>
 
           <div class="camera-dock">
             <div class="status-row">
-              <span id="cam-status">Starting camera and vision models...</span>
-              <button class="inline-link" id="open-basket-link">Basket (<span id="inline-count">0</span>)</button>
+              <span id="cam-status">Starting 9:16 camera and vision models...</span>
+              <button type="button" class="inline-link" id="open-basket-link">Basket (<span id="inline-count">0</span>)</button>
             </div>
             <div class="dock-actions">
-              <button class="glass-btn glass-btn-secondary" id="snap-btn" disabled>Snap &amp; Count</button>
-              <button class="glass-btn glass-btn-primary" id="find-btn" disabled>Find Recipes (0)</button>
+              <button type="button" class="glass-btn glass-btn-secondary" id="snap-btn" disabled>Snap &amp; Count</button>
+              <button type="button" class="glass-btn glass-btn-primary" id="find-btn" disabled>Find Recipes (0)</button>
             </div>
           </div>
         </div>
@@ -1253,15 +1196,15 @@
 
         <div class="panel-toolbar">
           <div class="toolbar-buttons">
-            <button class="glass-action-sm ghost" id="adjust-qty-btn">Edit Quantities</button>
-            <button class="glass-action-sm danger" id="clear-btn" style="display:none;">Clear All</button>
+            <button type="button" class="glass-action-sm ghost" id="adjust-qty-btn">Edit Quantities</button>
+            <button type="button" class="glass-action-sm danger" id="clear-btn" style="display:none;">Clear All</button>
           </div>
         </div>
 
         <div class="composer-bar">
           <input type="number" class="composer-qty" id="qty-input" min="1" max="99" value="1" aria-label="Quantity" />
           <input type="text" class="composer-input" id="type-input" placeholder="Add ingredient (e.g. 3 eggs, garlic, onion)" />
-          <button class="glass-btn glass-btn-secondary" id="add-btn" style="min-height:44px; padding:0 16px;">Add</button>
+          <button type="button" class="glass-btn glass-btn-secondary" id="add-btn">Add</button>
         </div>
 
         <div class="basket-grid" id="logo-grid">
@@ -1269,7 +1212,7 @@
         </div>
 
         <div class="panel-footer-bar">
-          <button class="glass-btn glass-btn-primary" id="basket-find-btn" disabled>Find Recipes</button>
+          <button type="button" class="glass-btn glass-btn-primary" id="basket-find-btn" disabled>Find Recipes</button>
         </div>
       </div>
     </section>
@@ -1281,13 +1224,13 @@
 
         <div class="panel-toolbar">
           <div class="filter-capsule" role="group" aria-label="Ingredient filter">
-            <button class="filter-seg active" id="mode-all-btn" data-mode="all">Allow Extra Ingredients</button>
-            <button class="filter-seg" id="mode-strict-btn" data-mode="strict">Basket + Pantry Only</button>
+            <button type="button" class="filter-seg active" id="mode-all-btn" data-mode="all">Allow Extra Ingredients</button>
+            <button type="button" class="filter-seg" id="mode-strict-btn" data-mode="strict">Basket + Pantry Only</button>
           </div>
 
           <div class="toolbar-buttons">
-            <button class="glass-action-sm ghost" id="edit-basket-btn">Edit Basket</button>
-            <button class="glass-action-sm ghost" id="back-to-cam-btn">Camera</button>
+            <button type="button" class="glass-action-sm ghost" id="edit-basket-btn">Edit Basket</button>
+            <button type="button" class="glass-action-sm ghost" id="back-to-cam-btn">Camera</button>
           </div>
         </div>
 
@@ -1305,9 +1248,9 @@
 
   <nav class="floating-tab-dock" id="mobile-dock" aria-label="Primary Navigation">
     <span class="dock-thumb" aria-hidden="true"></span>
-    <button class="dock-tab active" data-target="camera" data-index="0">Camera</button>
-    <button class="dock-tab" data-target="basket" data-index="1">Basket (<span id="mob-count">0</span>)</button>
-    <button class="dock-tab" data-target="recipes" data-index="2">Recipes</button>
+    <button type="button" class="dock-tab active" data-target="camera" data-index="0">Camera</button>
+    <button type="button" class="dock-tab" data-target="basket" data-index="1">Basket (<span id="mob-count">0</span>)</button>
+    <button type="button" class="dock-tab" data-target="recipes" data-index="2">Recipes</button>
   </nav>
 
   <canvas id="canvas" style="display:none;"></canvas>
@@ -1317,7 +1260,6 @@
     import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
     env.allowLocalModels = false;
 
-    // Pointer-driven specular sheen across glass elements
     window.addEventListener('pointermove', (e) => {
       const xPct = ((e.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(1) + '%';
       const yPct = ((e.clientY / Math.max(1, window.innerHeight)) * 100).toFixed(1) + '%';
@@ -1331,6 +1273,8 @@
     const overlayCanvas = document.getElementById('overlay-canvas');
     const flash = document.getElementById('flash');
     const snapBtn = document.getElementById('snap-btn');
+    const switchCamBtn = document.getElementById('switch-cam-btn');
+    const camFacingLabel = document.getElementById('cam-facing-label');
     const findBtn = document.getElementById('find-btn');
     const basketFindBtn = document.getElementById('basket-find-btn');
     const installBtn = document.getElementById('install-btn');
@@ -1354,15 +1298,14 @@
 
     let classifier;
     let detector;
-    let currentFacingMode = window.matchMedia('(max-width: 859px)').matches ? 'environment' : 'user';
-    let activeStream = null;
-    const flipCamBtn = document.getElementById('flip-cam-btn');
-    const flipCamLabel = document.getElementById('flip-cam-label');
     let basket = [];
     let lastFetchedRecipes = [];
     let recipeFilterMode = 'all';
     let isAdjustingQuantities = false;
     let showingOverlay = false;
+    let currentFacingMode = 'environment';
+    let currentStream = null;
+    let isMirrored = false;
 
     function setupMobileInstall() {
       const iconSvg = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#007aff"/><circle cx="96" cy="96" r="46" fill="none" stroke="#ffffff" stroke-width="10"/></svg>');
@@ -1569,91 +1512,89 @@
       });
     });
 
-    function stopActiveStream() {
-      if (activeStream) {
-        activeStream.getTracks().forEach(t => t.stop());
-        activeStream = null;
+    function stopCurrentStream() {
+      if (currentStream) {
+        currentStream.getTracks().forEach(t => t.stop());
+        currentStream = null;
       }
     }
 
-    async function startCamera(requestedFacing = currentFacingMode) {
-      stopActiveStream();
-      currentFacingMode = requestedFacing;
-      const isPortraitPhone = window.matchMedia('(max-width: 859px)').matches;
+    async function startCamera(facing = currentFacingMode) {
+      switchCamBtn.disabled = true;
+      stopCurrentStream();
+
       const constraintsList = [
         {
-          video: isPortraitPhone
-            ? { facingMode: { ideal: requestedFacing }, width: { ideal: 720 }, height: { ideal: 1280 }, aspectRatio: { ideal: 9 / 16 } }
-            : { facingMode: { ideal: requestedFacing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          video: {
+            facingMode: { ideal: facing },
+            aspectRatio: { ideal: 9 / 16 },
+            width: { ideal: 720 },
+            height: { ideal: 1280 }
+          },
           audio: false
         },
         {
-          video: { facingMode: requestedFacing },
+          video: {
+            facingMode: facing,
+            width: { ideal: 720 },
+            height: { ideal: 1280 }
+          },
           audio: false
         },
         {
-          video: true,
+          video: { facingMode: facing },
           audio: false
         }
       ];
 
-      for (const constraints of constraintsList) {
+      let stream = null;
+      for (const c of constraintsList) {
         try {
-          const stream = await navigator.mediaDevices.getUserMedia(constraints);
-          activeStream = stream;
-          video.srcObject = stream;
-          const track = stream.getVideoTracks()[0];
-          const actualFacing = track?.getSettings?.().facingMode || requestedFacing;
-          const isFront = actualFacing === 'user';
-          video.style.transform = isFront ? 'scaleX(-1)' : 'none';
-          if (flipCamLabel) {
-            flipCamLabel.textContent = isFront ? 'Back' : 'Front';
-          }
-          return;
+          stream = await navigator.mediaDevices.getUserMedia(c);
+          if (stream) break;
         } catch {
-          // Try next fallback constraint
+          // try fallback constraint
         }
       }
-      camStatus.textContent = 'Camera unavailable. Check permissions or HTTPS.';
+
+      if (!stream) {
+        camStatus.textContent = 'Camera unavailable. Check permissions or HTTPS.';
+        switchCamBtn.disabled = false;
+        return;
+      }
+
+      currentStream = stream;
+      video.srcObject = stream;
+      const track = stream.getVideoTracks()[0];
+      const actualFacing = track?.getSettings?.().facingMode || facing;
+      currentFacingMode = actualFacing === 'user' ? 'user' : 'environment';
+      isMirrored = currentFacingMode === 'user';
+      video.style.transform = isMirrored ? 'scaleX(-1)' : 'none';
+      camFacingLabel.textContent = currentFacingMode === 'user' ? 'Front Cam' : 'Back Cam';
+      switchCamBtn.disabled = false;
     }
 
-    if (flipCamBtn) {
-      flipCamBtn.addEventListener('click', async () => {
-        if (showingOverlay) {
-          overlayCanvas.style.display = 'none';
-          showingOverlay = false;
-        }
-        const nextFacing = currentFacingMode === 'environment' ? 'user' : 'environment';
-        flipCamBtn.disabled = true;
-        camStatus.textContent = `Switching to ${nextFacing === 'user' ? 'front' : 'back'} camera...`;
-        await startCamera(nextFacing);
-        camStatus.textContent = classifier
-          ? 'Place ingredients inside the guide and snap.'
-          : 'Loading vision model...';
-        flipCamBtn.disabled = false;
-      });
-    }
+    switchCamBtn.addEventListener('click', async () => {
+      overlayCanvas.style.display = 'none';
+      showingOverlay = false;
+      const nextFacing = currentFacingMode === 'environment' ? 'user' : 'environment';
+      await startCamera(nextFacing);
+    });
 
     async function startModels() {
       try {
-        if (env?.backends?.onnx?.wasm) {
-          env.backends.onnx.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 2);
-        }
-        modelText.textContent = 'Vision 1/2';
-        classifier = await pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32');
+        const [clipPipe, detPipe] = await Promise.all([
+          pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32'),
+          pipeline('zero-shot-object-detection', 'Xenova/owlvit-base-patch32')
+        ]);
+        classifier = clipPipe;
+        detector = detPipe;
         modelDot.classList.add('ready');
         modelText.textContent = 'Ready';
-        camStatus.textContent = 'Place ingredients inside the guide and snap.';
+        if (currentStream) {
+          camStatus.textContent = 'Place ingredients inside the 9:16 guide and snap.';
+        }
         snapBtn.disabled = false;
-
-        // Load multi-object detector in background so boot-up is fast
-        pipeline('zero-shot-object-detection', 'Xenova/owlvit-base-patch32')
-          .then((detPipe) => {
-            detector = detPipe;
-          })
-          .catch(() => {
-            // Classifier + foreground segmentation still work if detector fails
-          });
       } catch {
         modelText.textContent = 'Offline';
         camStatus.textContent = 'Could not load vision models. Check network connection.';
@@ -1728,7 +1669,7 @@
 
       const visited = new Uint8Array(gw * gh);
       const blobs = [];
-      const minArea = gw * gh * 0.012;
+      const minArea = gw * gh * 0.015;
       const maxArea = gw * gh * 0.65;
 
       for (let gy = 1; gy < gh - 1; gy++) {
@@ -1777,14 +1718,13 @@
     }
 
     async function detectAndCountMultipleItems(fullSourceCanvas, cropX, cropY, cropW, cropH, cropDataUrl) {
-      const rawDetections = detector
-        ? await detector(cropDataUrl, DETECTOR_FOOD_LABELS, { threshold: 0.05 })
-        : [];
+      const rawDetections = await detector(cropDataUrl, DETECTOR_FOOD_LABELS, { threshold: 0.08 });
 
       const validRaw = rawDetections.filter(d => {
         const bw = d.box.xmax - d.box.xmin;
         const bh = d.box.ymax - d.box.ymin;
-        return !(bw > cropW * 0.88 && bh > cropH * 0.88);
+        const areaRatio = (bw * bh) / Math.max(1, cropW * cropH);
+        return !(bw > cropW * 0.88 && bh > cropH * 0.88) && areaRatio >= 0.01 && areaRatio <= 0.85;
       });
 
       const nonGroupBoxes = validRaw.filter((outer, i) => {
@@ -1799,7 +1739,7 @@
 
       const uniqueBoxes = [];
       for (const det of [...nonGroupBoxes].sort((a, b) => b.score - a.score)) {
-        if (!uniqueBoxes.some(u => computeIoU(u.box, det.box) > 0.45)) {
+        if (!uniqueBoxes.some(u => computeIoU(u.box, det.box) > 0.42)) {
           uniqueBoxes.push(det);
         }
       }
@@ -1909,25 +1849,38 @@
       flash.classList.add('on');
       setTimeout(() => flash.classList.remove('on'), 140);
 
-      const vw = video.videoWidth || 640;
-      const vh = video.videoHeight || 480;
-      const scale = Math.min(1, 640 / vw);
-      const w = Math.round(vw * scale);
-      const h = Math.round(vh * scale);
+      const rawW = video.videoWidth || 720;
+      const rawH = video.videoHeight || 1280;
+
+      // Normalize captured frame to a true 9:16 portrait crop
+      let srcX = 0, srcY = 0, srcW = rawW, srcH = rawH;
+      const targetRatio = 9 / 16;
+      const actualRatio = rawW / rawH;
+      if (actualRatio > targetRatio) {
+        srcW = Math.round(rawH * targetRatio);
+        srcX = Math.round((rawW - srcW) / 2);
+      } else if (actualRatio < targetRatio) {
+        srcH = Math.round(rawW / targetRatio);
+        srcY = Math.round((rawH - srcH) / 2);
+      }
+
+      const scale = Math.min(1, 540 / srcW);
+      const w = Math.round(srcW * scale);
+      const h = Math.round(srcH * scale);
 
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext('2d');
       ctx.save();
-      if (video.style.transform === 'scaleX(-1)') {
+      if (isMirrored) {
         ctx.translate(w, 0);
         ctx.scale(-1, 1);
       }
-      ctx.drawImage(video, 0, 0, w, h);
+      ctx.drawImage(video, srcX, srcY, srcW, srcH, 0, 0, w, h);
       ctx.restore();
 
-      const cw = Math.round(w * 0.78);
-      const ch = Math.round(h * 0.78);
+      const cw = Math.round(w * 0.86);
+      const ch = Math.round(h * 0.86);
       const cx = Math.round((w - cw) / 2);
       const cy = Math.round((h - ch) / 2);
 
@@ -2040,13 +1993,13 @@
           : `<span class="step-num">${item.count}</span>`;
 
         card.innerHTML = `
-          <button class="delete-circle" title="Remove ${item.label}" aria-label="Remove ${item.label}">&times;</button>
+          <button type="button" class="delete-circle" title="Remove ${item.label}" aria-label="Remove ${item.label}">&times;</button>
           <div class="symbol-well" aria-hidden="true">${getLogoForIngredient(item.label)}</div>
           <div class="ingredient-label">${item.label}</div>
           <div class="glass-stepper">
-            <button class="step-circle dec-btn" aria-label="Decrease ${item.label}">&minus;</button>
+            <button type="button" class="step-circle dec-btn" aria-label="Decrease ${item.label}">&minus;</button>
             ${qtyDisplay}
-            <button class="step-circle inc-btn" aria-label="Increase ${item.label}">+</button>
+            <button type="button" class="step-circle inc-btn" aria-label="Increase ${item.label}">+</button>
           </div>
         `;
 
@@ -2223,7 +2176,7 @@
       }).join('');
     }
 
-    startCamera();
+    startCamera('environment');
     startModels();
   </script>
 </body>
