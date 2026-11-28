@@ -433,6 +433,36 @@
       box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.4);
     }
 
+    .flip-cam-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      appearance: none;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 0.5px solid rgba(255, 255, 255, 0.34);
+      background: rgba(20, 20, 24, 0.58);
+      backdrop-filter: blur(18px) saturate(175%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.42), 0 6px 18px rgba(0, 0, 0, 0.25);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.28s var(--spring-snappy), background-color 0.2s var(--ease-apple);
+    }
+
+    .flip-cam-btn:active {
+      transform: scale(0.92);
+    }
+
     .shutter-flash {
       position: absolute;
       inset: 0;
@@ -991,60 +1021,68 @@
     /* Mobile & Tablet Bottom-Anchored Controls */
     @media (max-width: 859px) {
       :root {
-        --dock-clear: calc(146px + var(--safe-bottom));
+        --dock-clear: calc(176px + var(--safe-bottom));
       }
 
       .stage-container {
-        padding: 12px calc(12px + var(--safe-right)) var(--dock-clear) calc(12px + var(--safe-left));
+        padding: 12px calc(18px + var(--safe-right)) var(--dock-clear) calc(18px + var(--safe-left));
       }
 
       .camera-shell {
-        max-width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
       }
 
       .camera-card {
-        border-radius: 22px;
+        border-radius: 24px;
       }
 
+      /* True 9:16 portrait camera frame sized cleanly so controls stay visible */
       .camera-frame {
-        aspect-ratio: auto;
-        height: min(46dvh, 380px);
-        min-height: 210px;
+        aspect-ratio: 9 / 16;
+        width: 100%;
+        height: auto;
+        max-height: min(58dvh, 480px);
+        min-height: 280px;
       }
 
       .camera-dock {
-        padding: 12px;
-        gap: 10px;
+        padding: 12px 14px;
+        gap: 8px;
       }
 
-      /* Pin primary action controls near the bottom of mobile screens right above the floating glass tab bar */
+      /* Spacious floating glass bar for Snap & Count and Find Recipes */
       .dock-actions {
         position: fixed;
         left: 50%;
-        bottom: calc(78px + var(--safe-bottom));
+        bottom: calc(84px + var(--safe-bottom));
         transform: translateX(-50%);
-        width: min(440px, calc(100% - 24px - var(--safe-left) - var(--safe-right)));
+        width: min(460px, calc(100% - 36px - var(--safe-left) - var(--safe-right)));
         z-index: 28;
+        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        padding: 6px;
-        border-radius: 999px;
+        gap: 16px;
+        padding: 10px 14px;
+        border-radius: 28px;
         background: var(--glass-surface-elevated);
         backdrop-filter: blur(26px) saturate(190%);
         -webkit-backdrop-filter: blur(26px) saturate(190%);
         border: 1px solid var(--glass-specular-border);
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16), var(--glass-rim);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18), var(--glass-rim);
       }
 
-      /* Hide the bottom-pinned camera action bar when user switches away from Camera */
       body:not(.on-camera) .dock-actions {
         display: none;
       }
 
       .dock-actions .glass-btn {
-        min-height: 44px;
+        width: 100%;
+        min-height: 46px;
         padding: 0 14px;
         font-size: 0.875rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .surface-panel {
@@ -1054,8 +1092,8 @@
 
       .panel-footer-bar {
         position: sticky;
-        bottom: calc(74px + var(--safe-bottom));
-        background: linear-gradient(to top, var(--bg-elevated) 75%, transparent);
+        bottom: calc(80px + var(--safe-bottom));
+        background: linear-gradient(to top, var(--bg-elevated) 78%, transparent);
         padding-top: 12px;
         z-index: 10;
       }
@@ -1065,22 +1103,51 @@
       }
     }
 
+    @media (max-width: 520px) {
+      .stage-container {
+        padding: 10px calc(18px + var(--safe-right)) var(--dock-clear) calc(18px + var(--safe-left));
+      }
+      .camera-shell {
+        max-width: min(300px, calc(100vw - 36px));
+      }
+      .camera-frame {
+        aspect-ratio: 9 / 16;
+        max-height: min(54dvh, 430px);
+        min-height: 260px;
+      }
+      .dock-actions {
+        width: calc(100% - 36px - var(--safe-left) - var(--safe-right));
+        gap: 14px;
+        padding: 10px 12px;
+        border-radius: 26px;
+      }
+      .dock-actions .glass-btn {
+        font-size: 0.8125rem;
+        padding: 0 10px;
+        min-height: 44px;
+      }
+      .recipe-header { align-items: flex-start; }
+      .status-chip span:last-child { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
+
     @media (max-width: 390px) {
+      .camera-shell {
+        max-width: min(270px, calc(100vw - 36px));
+      }
+      .dock-actions {
+        gap: 12px;
+        padding: 8px 10px;
+      }
+      .dock-actions .glass-btn {
+        font-size: 0.75rem;
+        padding: 0 8px;
+      }
       .dock-tab {
         font-size: 0.75rem;
       }
       .status-chip {
         padding: 0 9px;
         font-size: 0.75rem;
-      }
-    }
-
-    @media (min-width: 1200px) {
-      .stage-container {
-        max-width: 1140px;
-      }
-      .camera-shell {
-        max-width: 780px;
       }
     }
 
@@ -1095,10 +1162,13 @@
       }
     }
 
-    @media (max-width: 520px) {
-      .dock-actions { grid-template-columns: 1fr; }
-      .recipe-header { align-items: flex-start; }
-      .status-chip span:last-child { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (min-width: 1200px) {
+      .stage-container {
+        max-width: 1140px;
+      }
+      .camera-shell {
+        max-width: 780px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1150,6 +1220,15 @@
             <div class="glass-reticle">
               <span class="reticle-glass-tag">Space items inside frame</span>
             </div>
+            <button type="button" class="flip-cam-btn" id="flip-cam-btn" aria-label="Switch front or back camera" title="Switch front or back camera">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>
+                <path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"/>
+                <polyline points="17 2 20 5 17 8"/>
+                <polyline points="7 22 4 19 7 16"/>
+              </svg>
+              <span id="flip-cam-label">Flip</span>
+            </button>
             <div class="shutter-flash" id="flash"></div>
           </div>
 
@@ -1275,6 +1354,10 @@
 
     let classifier;
     let detector;
+    let currentFacingMode = window.matchMedia('(max-width: 859px)').matches ? 'environment' : 'user';
+    let activeStream = null;
+    const flipCamBtn = document.getElementById('flip-cam-btn');
+    const flipCamLabel = document.getElementById('flip-cam-label');
     let basket = [];
     let lastFetchedRecipes = [];
     let recipeFilterMode = 'all';
@@ -1486,33 +1569,91 @@
       });
     });
 
-    async function startCamera() {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } },
-          audio: false
-        });
-        video.srcObject = stream;
-        const track = stream.getVideoTracks()[0];
-        const facing = track?.getSettings?.().facingMode;
-        video.style.transform = facing === 'environment' ? 'none' : 'scaleX(-1)';
-      } catch {
-        camStatus.textContent = 'Camera unavailable. Check permissions or HTTPS.';
+    function stopActiveStream() {
+      if (activeStream) {
+        activeStream.getTracks().forEach(t => t.stop());
+        activeStream = null;
       }
+    }
+
+    async function startCamera(requestedFacing = currentFacingMode) {
+      stopActiveStream();
+      currentFacingMode = requestedFacing;
+      const isPortraitPhone = window.matchMedia('(max-width: 859px)').matches;
+      const constraintsList = [
+        {
+          video: isPortraitPhone
+            ? { facingMode: { ideal: requestedFacing }, width: { ideal: 720 }, height: { ideal: 1280 }, aspectRatio: { ideal: 9 / 16 } }
+            : { facingMode: { ideal: requestedFacing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        },
+        {
+          video: { facingMode: requestedFacing },
+          audio: false
+        },
+        {
+          video: true,
+          audio: false
+        }
+      ];
+
+      for (const constraints of constraintsList) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia(constraints);
+          activeStream = stream;
+          video.srcObject = stream;
+          const track = stream.getVideoTracks()[0];
+          const actualFacing = track?.getSettings?.().facingMode || requestedFacing;
+          const isFront = actualFacing === 'user';
+          video.style.transform = isFront ? 'scaleX(-1)' : 'none';
+          if (flipCamLabel) {
+            flipCamLabel.textContent = isFront ? 'Back' : 'Front';
+          }
+          return;
+        } catch {
+          // Try next fallback constraint
+        }
+      }
+      camStatus.textContent = 'Camera unavailable. Check permissions or HTTPS.';
+    }
+
+    if (flipCamBtn) {
+      flipCamBtn.addEventListener('click', async () => {
+        if (showingOverlay) {
+          overlayCanvas.style.display = 'none';
+          showingOverlay = false;
+        }
+        const nextFacing = currentFacingMode === 'environment' ? 'user' : 'environment';
+        flipCamBtn.disabled = true;
+        camStatus.textContent = `Switching to ${nextFacing === 'user' ? 'front' : 'back'} camera...`;
+        await startCamera(nextFacing);
+        camStatus.textContent = classifier
+          ? 'Place ingredients inside the guide and snap.'
+          : 'Loading vision model...';
+        flipCamBtn.disabled = false;
+      });
     }
 
     async function startModels() {
       try {
-        const [clipPipe, detPipe] = await Promise.all([
-          pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32'),
-          pipeline('zero-shot-object-detection', 'Xenova/owlvit-base-patch32')
-        ]);
-        classifier = clipPipe;
-        detector = detPipe;
+        if (env?.backends?.onnx?.wasm) {
+          env.backends.onnx.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 2);
+        }
+        modelText.textContent = 'Vision 1/2';
+        classifier = await pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32');
         modelDot.classList.add('ready');
         modelText.textContent = 'Ready';
         camStatus.textContent = 'Place ingredients inside the guide and snap.';
         snapBtn.disabled = false;
+
+        // Load multi-object detector in background so boot-up is fast
+        pipeline('zero-shot-object-detection', 'Xenova/owlvit-base-patch32')
+          .then((detPipe) => {
+            detector = detPipe;
+          })
+          .catch(() => {
+            // Classifier + foreground segmentation still work if detector fails
+          });
       } catch {
         modelText.textContent = 'Offline';
         camStatus.textContent = 'Could not load vision models. Check network connection.';
@@ -1636,7 +1777,9 @@
     }
 
     async function detectAndCountMultipleItems(fullSourceCanvas, cropX, cropY, cropW, cropH, cropDataUrl) {
-      const rawDetections = await detector(cropDataUrl, DETECTOR_FOOD_LABELS, { threshold: 0.05 });
+      const rawDetections = detector
+        ? await detector(cropDataUrl, DETECTOR_FOOD_LABELS, { threshold: 0.05 })
+        : [];
 
       const validRaw = rawDetections.filter(d => {
         const bw = d.box.xmax - d.box.xmin;
