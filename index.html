@@ -347,7 +347,6 @@
       letter-spacing: -0.025em;
     }
 
-    /* CAMERA STAGE: 9:16 Portrait Aspect Ratio */
     .camera-shell {
       width: 100%;
       max-width: 420px;
@@ -996,7 +995,6 @@
     .dock-tab:active { transform: scale(0.93); }
     .dock-tab.active { color: var(--label); }
 
-    /* Mobile & Tablet Layout + Clean Button Spacing */
     @media (max-width: 859px) {
       :root {
         --dock-clear: calc(144px + var(--safe-bottom));
@@ -1024,7 +1022,6 @@
         gap: 10px;
       }
 
-      /* Keep two clean side-by-side buttons with consistent spacing on mobile */
       .dock-actions {
         position: fixed;
         left: 50%;
@@ -1159,7 +1156,6 @@
   </header>
 
   <main class="stage-container">
-    <!-- CAMERA VIEW -->
     <section class="view-section active" id="view-camera">
       <div class="camera-shell">
         <div class="camera-card">
@@ -1167,7 +1163,7 @@
             <video id="video" autoplay playsinline muted></video>
             <canvas id="overlay-canvas" title="Tap photo to resume camera"></canvas>
             <div class="glass-reticle">
-              <span class="reticle-glass-tag">9:16 · Space items inside frame</span>
+              <span class="reticle-glass-tag">9:16 · Multi-Food Scan</span>
             </div>
             <button type="button" class="switch-cam-btn" id="switch-cam-btn" aria-label="Switch camera">
               <span id="cam-facing-label">Back Cam</span>
@@ -1177,7 +1173,7 @@
 
           <div class="camera-dock">
             <div class="status-row">
-              <span id="cam-status">Starting 9:16 camera and vision models...</span>
+              <span id="cam-status">Starting 9:16 camera &amp; vision models...</span>
               <button type="button" class="inline-link" id="open-basket-link">Basket (<span id="inline-count">0</span>)</button>
             </div>
             <div class="dock-actions">
@@ -1189,7 +1185,6 @@
       </div>
     </section>
 
-    <!-- BASKET VIEW -->
     <section class="view-section" id="view-basket">
       <div class="surface-panel">
         <h2 class="large-title">Basket (<span id="basket-count">0</span>)</h2>
@@ -1217,7 +1212,6 @@
       </div>
     </section>
 
-    <!-- RECIPES VIEW -->
     <section class="view-section" id="view-recipes">
       <div class="surface-panel">
         <h2 class="large-title">Recipes</h2>
@@ -1248,9 +1242,9 @@
 
   <nav class="floating-tab-dock" id="mobile-dock" aria-label="Primary Navigation">
     <span class="dock-thumb" aria-hidden="true"></span>
-    <button type="button" class="dock-tab active" data-target="camera" data-index="0">Camera</button>
-    <button type="button" class="dock-tab" data-target="basket" data-index="1">Basket (<span id="mob-count">0</span>)</button>
-    <button type="button" class="dock-tab" data-target="recipes" data-index="2">Recipes</button>
+    <button class="dock-tab active" data-target="camera" data-index="0">Camera</button>
+    <button class="dock-tab" data-target="basket" data-index="1">Basket (<span id="mob-count">0</span>)</button>
+    <button class="dock-tab" data-target="recipes" data-index="2">Recipes</button>
   </nav>
 
   <canvas id="canvas" style="display:none;"></canvas>
@@ -1259,6 +1253,8 @@
   <script type="module">
     import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
     env.allowLocalModels = false;
+
+    const FREE_LLM_ENDPOINT = 'https://text.pollinations.ai/openai';
 
     window.addEventListener('pointermove', (e) => {
       const xPct = ((e.clientX / Math.max(1, window.innerWidth)) * 100).toFixed(1) + '%';
@@ -1306,52 +1302,6 @@
     let currentFacingMode = 'environment';
     let currentStream = null;
     let isMirrored = false;
-
-    function setupMobileInstall() {
-      const iconSvg = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#007aff"/><circle cx="96" cy="96" r="46" fill="none" stroke="#ffffff" stroke-width="10"/></svg>');
-      const manifest = {
-        name: 'Mise en Place',
-        short_name: 'Mise en Place',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#f2f2f7',
-        theme_color: '#007aff',
-        icons: [{ src: `data:image/svg+xml,${iconSvg}`, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' }]
-      };
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
-      document.head.appendChild(manifestLink);
-
-      if ('serviceWorker' in navigator) {
-        const swCode = `
-          self.addEventListener('install', e => self.skipWaiting());
-          self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-          self.addEventListener('fetch', e => {
-            if (e.request.mode === 'navigate') {
-              e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-            }
-          });
-        `;
-        navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }))).catch(() => {});
-      }
-
-      let deferredPrompt = null;
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.classList.add('visible');
-      });
-
-      installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.classList.remove('visible');
-      });
-    }
-    setupMobileInstall();
 
     const FOOD_LOGOS = {
       egg: `<svg viewBox="0 0 24 24"><path d="M12 3C8.5 3 6 8.2 6 13.5a6 6 0 0 0 12 0C18 8.2 15.5 3 12 3z"/></svg>`,
@@ -1417,55 +1367,51 @@
       );
     }
 
+    // Broad visual proposals so the vision model can propose candidates,
+    // which the free LLM then screens to check if each one is actually a type of food.
     const CANDIDATE_PROMPTS = [
-      { prompt: 'a photo of a tomato or tomatoes', ingredient: 'tomato' },
-      { prompt: 'a photo of a potato or potatoes', ingredient: 'potato' },
-      { prompt: 'a photo of an onion or onions', ingredient: 'onion' },
-      { prompt: 'a photo of garlic', ingredient: 'garlic' },
-      { prompt: 'a photo of a carrot or carrots', ingredient: 'carrot' },
-      { prompt: 'a photo of broccoli', ingredient: 'broccoli' },
-      { prompt: 'a photo of a bell pepper or peppers', ingredient: 'bell pepper' },
-      { prompt: 'a photo of mushrooms', ingredient: 'mushroom' },
-      { prompt: 'a photo of spinach or lettuce', ingredient: 'lettuce' },
-      { prompt: 'a photo of a cucumber', ingredient: 'cucumber' },
-      { prompt: 'a photo of corn', ingredient: 'corn' },
-      { prompt: 'a photo of an avocado', ingredient: 'avocado' },
-      { prompt: 'a photo of a banana or bananas', ingredient: 'banana' },
-      { prompt: 'a photo of an apple or apples', ingredient: 'apple' },
-      { prompt: 'a photo of a lemon or lime', ingredient: 'lemon' },
-      { prompt: 'a photo of an orange or oranges', ingredient: 'orange' },
-      { prompt: 'a photo of strawberries', ingredient: 'strawberry' },
-      { prompt: 'a photo of raw or cooked chicken', ingredient: 'chicken' },
-      { prompt: 'a photo of beef or steak', ingredient: 'beef' },
-      { prompt: 'a photo of pork or bacon', ingredient: 'bacon' },
-      { prompt: 'a photo of fish or salmon', ingredient: 'salmon' },
-      { prompt: 'a photo of shrimp or prawns', ingredient: 'prawns' },
-      { prompt: 'a photo of a single egg or eggshell', ingredient: 'egg' },
-      { prompt: 'a photo of cheese', ingredient: 'cheese' },
-      { prompt: 'a photo of milk or butter', ingredient: 'milk' },
-      { prompt: 'a photo of bread or loaf', ingredient: 'bread' },
-      { prompt: 'a photo of pasta or noodles', ingredient: 'pasta' },
-      { prompt: 'a photo of rice', ingredient: 'rice' },
-      { prompt: 'a photo of chocolate', ingredient: 'chocolate' },
-      { prompt: 'a non-food object or empty surface', ingredient: null }
+      { prompt: 'this is a photo of a tomato', guess: 'tomato' },
+      { prompt: 'this is a photo of a potato', guess: 'potato' },
+      { prompt: 'this is a photo of an onion', guess: 'onion' },
+      { prompt: 'this is a photo of garlic', guess: 'garlic' },
+      { prompt: 'this is a photo of a carrot', guess: 'carrot' },
+      { prompt: 'this is a photo of broccoli', guess: 'broccoli' },
+      { prompt: 'this is a photo of a bell pepper', guess: 'bell pepper' },
+      { prompt: 'this is a photo of a mushroom', guess: 'mushroom' },
+      { prompt: 'this is a photo of leafy greens or lettuce', guess: 'lettuce' },
+      { prompt: 'this is a photo of a cucumber', guess: 'cucumber' },
+      { prompt: 'this is a photo of corn', guess: 'corn' },
+      { prompt: 'this is a photo of an avocado', guess: 'avocado' },
+      { prompt: 'this is a photo of a banana', guess: 'banana' },
+      { prompt: 'this is a photo of a pineapple', guess: 'pineapple' },
+      { prompt: 'this is a photo of an apple', guess: 'apple' },
+      { prompt: 'this is a photo of a lemon or lime', guess: 'lemon' },
+      { prompt: 'this is a photo of an orange', guess: 'orange' },
+      { prompt: 'this is a photo of strawberries', guess: 'strawberry' },
+      { prompt: 'this is a photo of chicken', guess: 'chicken' },
+      { prompt: 'this is a photo of beef', guess: 'beef' },
+      { prompt: 'this is a photo of bacon', guess: 'bacon' },
+      { prompt: 'this is a photo of fish or salmon', guess: 'salmon' },
+      { prompt: 'this is a photo of shrimp or prawns', guess: 'prawns' },
+      { prompt: 'this is a photo of an egg', guess: 'egg' },
+      { prompt: 'this is a photo of cheese', guess: 'cheese' },
+      { prompt: 'this is a photo of bread', guess: 'bread' },
+      { prompt: 'this is a photo of pasta or noodles', guess: 'pasta' },
+      { prompt: 'this is a photo of rice', guess: 'rice' },
+      { prompt: 'this is a photo of chocolate', guess: 'chocolate' },
+      { prompt: 'this is a photo of a table, plate, cup, or non-food object', guess: 'non-food object' }
     ];
 
     const LABEL_LIST = CANDIDATE_PROMPTS.map(c => c.prompt);
-    const PROMPT_TO_INGREDIENT = new Map(CANDIDATE_PROMPTS.map(c => [c.prompt, c.ingredient]));
+    const PROMPT_TO_GUESS = new Map(CANDIDATE_PROMPTS.map(c => [c.prompt, c.guess]));
 
-    const DETECTOR_FOOD_LABELS = [
-      'egg', 'tomato', 'potato', 'onion', 'garlic', 'carrot', 'broccoli',
-      'bell pepper', 'mushroom', 'lettuce', 'cucumber', 'corn', 'avocado',
-      'banana', 'apple', 'lemon', 'orange', 'strawberry', 'chicken',
-      'beef', 'bacon', 'salmon', 'shrimp', 'cheese', 'bread',
-      'pasta', 'rice', 'chocolate'
+    const DETECTOR_LABELS = [
+      'food', 'fruit', 'vegetable', 'meat', 'egg', 'tomato', 'potato', 'onion',
+      'garlic', 'carrot', 'broccoli', 'pepper', 'mushroom', 'lettuce', 'cucumber',
+      'corn', 'avocado', 'banana', 'pineapple', 'apple', 'lemon', 'orange',
+      'strawberry', 'chicken', 'beef', 'bacon', 'salmon', 'shrimp', 'cheese',
+      'bread', 'pasta', 'rice', 'chocolate'
     ];
-
-    function normalizeIngredientLabel(raw) {
-      const l = (raw || '').toLowerCase().trim();
-      if (l === 'shrimp') return 'prawns';
-      return l;
-    }
 
     function setTab(target) {
       document.body.classList.toggle('on-camera', target === 'camera');
@@ -1592,7 +1538,7 @@
         modelDot.classList.add('ready');
         modelText.textContent = 'Ready';
         if (currentStream) {
-          camStatus.textContent = 'Place ingredients inside the 9:16 guide and snap.';
+          camStatus.textContent = 'Place foods in the 9:16 frame and snap.';
         }
         snapBtn.disabled = false;
       } catch {
@@ -1601,18 +1547,62 @@
       }
     }
 
-    async function classifyWithClip(dataUrl) {
+    async function proposePhotoLabel(dataUrl) {
       const results = await classifier(dataUrl, LABEL_LIST);
       const top = results[0];
       if (!top) return null;
+      const guess = PROMPT_TO_GUESS.get(top.label);
+      if (!guess) return null;
+      return { statement: top.label, guess, score: top.score };
+    }
 
-      const mapped = PROMPT_TO_INGREDIENT.get(top.label);
-      if (mapped) return mapped;
+    // Only job of the free LLM: screen what the model says ("this is a photo of X")
+    // and confirm whether X is actually a food ingredient.
+    async function screenProposalsWithFreeLlm(proposals) {
+      if (!proposals.length) return [];
+      const statements = proposals.map(p => `${p.count}x: "${p.statement}" (guess: ${p.guess})`);
 
-      if (top.score < 0.65 && results[1]) {
-        return PROMPT_TO_INGREDIENT.get(results[1].label) || null;
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 9000);
+        const res = await fetch(FREE_LLM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            model: 'openai',
+            temperature: 0.1,
+            max_tokens: 250,
+            messages: [
+              {
+                role: 'system',
+                content: 'You are a strict food screener. Given vision model statements ("this is a photo of X"), keep ONLY items where X is a real edible food/ingredient. Reject non-food objects (tables, plates, cups, hands, walls, packaging, non-food object). Return ONLY a JSON array of objects: [{"food": string, "count": number}] using clean singular lowercase food names. If none are food, return [].'
+              },
+              {
+                role: 'user',
+                content: statements.join('\n')
+              }
+            ]
+          })
+        });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const text = data?.choices?.[0]?.message?.content || '';
+        const match = text.match(/\[[\s\S]*\]/);
+        if (!match) return null;
+        const parsed = JSON.parse(match[0]);
+        if (!Array.isArray(parsed)) return null;
+
+        return parsed
+          .map(entry => ({
+            food: String(entry?.food || '').toLowerCase().trim(),
+            count: Math.max(1, Math.min(50, parseInt(entry?.count, 10) || 1))
+          }))
+          .filter(x => x.food && x.food !== 'non-food object' && x.food !== 'non-food');
+      } catch {
+        return null;
       }
-      return null;
     }
 
     function computeIoU(b1, b2) {
@@ -1624,122 +1614,30 @@
       return inter / Math.max(1e-6, area1 + area2 - inter);
     }
 
-    function computeContainment(inner, outer) {
-      const ix = Math.max(0, Math.min(inner.xmax, outer.xmax) - Math.max(inner.xmin, outer.xmin));
-      const iy = Math.max(0, Math.min(inner.ymax, outer.ymax) - Math.max(inner.ymin, outer.ymin));
-      const inter = ix * iy;
-      const areaInner = Math.max(1e-6, (inner.xmax - inner.xmin) * (inner.ymax - inner.ymin));
-      return inter / areaInner;
+    function isCenterInside(inner, outer) {
+      const cx = (inner.xmin + inner.xmax) * 0.5;
+      const cy = (inner.ymin + inner.ymax) * 0.5;
+      return cx >= outer.xmin && cx <= outer.xmax && cy >= outer.ymin && cy <= outer.ymax;
     }
 
-    function findForegroundBlobs(ctx, w, h) {
-      const imgData = ctx.getImageData(0, 0, w, h).data;
-      const borderSamples = [];
-      for (let x = 0; x < w; x += 2) {
-        for (const y of [2, h - 3]) {
-          const i = (y * w + x) * 4;
-          borderSamples.push([imgData[i], imgData[i + 1], imgData[i + 2]]);
-        }
-      }
-      for (let y = 0; y < h; y += 2) {
-        for (const x of [2, w - 3]) {
-          const i = (y * w + x) * 4;
-          borderSamples.push([imgData[i], imgData[i + 1], imgData[i + 2]]);
-        }
-      }
-      const bg = borderSamples.reduce(
-        (acc, c) => [acc[0] + c[0], acc[1] + c[1], acc[2] + c[2]],
-        [0, 0, 0]
-      ).map(v => v / Math.max(1, borderSamples.length));
+    async function detectMultipleFoodsInPhoto(fullSourceCanvas, cropX, cropY, cropW, cropH, cropDataUrl) {
+      const rawDetections = await detector(cropDataUrl, DETECTOR_LABELS, { threshold: 0.14 });
 
-      const step = 3;
-      const gw = Math.floor(w / step);
-      const gh = Math.floor(h / step);
-      const mask = new Uint8Array(gw * gh);
-
-      for (let gy = 0; gy < gh; gy++) {
-        for (let gx = 0; gx < gw; gx++) {
-          const px = gx * step;
-          const py = gy * step;
-          const i = (py * w + px) * 4;
-          const dist = Math.hypot(imgData[i] - bg[0], imgData[i + 1] - bg[1], imgData[i + 2] - bg[2]);
-          if (dist > 34) mask[gy * gw + gx] = 1;
-        }
-      }
-
-      const visited = new Uint8Array(gw * gh);
-      const blobs = [];
-      const minArea = gw * gh * 0.015;
-      const maxArea = gw * gh * 0.65;
-
-      for (let gy = 1; gy < gh - 1; gy++) {
-        for (let gx = 1; gx < gw - 1; gx++) {
-          const idx = gy * gw + gx;
-          if (!mask[idx] || visited[idx]) continue;
-
-          const queue = [idx];
-          visited[idx] = 1;
-          let count = 0;
-          let minX = gx, maxX = gx, minY = gy, maxY = gy;
-
-          while (queue.length) {
-            const cur = queue.pop();
-            const cx = cur % gw;
-            const cy = (cur / gw) | 0;
-            count++;
-            if (cx < minX) minX = cx;
-            if (cx > maxX) maxX = cx;
-            if (cy < minY) minY = cy;
-            if (cy > maxY) maxY = cy;
-
-            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-              const nx = cx + dx;
-              const ny = cy + dy;
-              if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
-              const nIdx = ny * gw + nx;
-              if (mask[nIdx] && !visited[nIdx]) {
-                visited[nIdx] = 1;
-                queue.push(nIdx);
-              }
-            }
-          }
-
-          if (count >= minArea && count <= maxArea) {
-            blobs.push({
-              xmin: Math.max(0, minX * step - 6),
-              ymin: Math.max(0, minY * step - 6),
-              xmax: Math.min(w, (maxX + 1) * step + 6),
-              ymax: Math.min(h, (maxY + 1) * step + 6)
-            });
-          }
-        }
-      }
-      return blobs;
-    }
-
-    async function detectAndCountMultipleItems(fullSourceCanvas, cropX, cropY, cropW, cropH, cropDataUrl) {
-      const rawDetections = await detector(cropDataUrl, DETECTOR_FOOD_LABELS, { threshold: 0.08 });
-
-      const validRaw = rawDetections.filter(d => {
+      const validBoxes = rawDetections.filter(d => {
         const bw = d.box.xmax - d.box.xmin;
         const bh = d.box.ymax - d.box.ymin;
         const areaRatio = (bw * bh) / Math.max(1, cropW * cropH);
-        return !(bw > cropW * 0.88 && bh > cropH * 0.88) && areaRatio >= 0.01 && areaRatio <= 0.85;
-      });
-
-      const nonGroupBoxes = validRaw.filter((outer, i) => {
-        const children = validRaw.filter((inner, j) =>
-          i !== j &&
-          computeContainment(inner.box, outer.box) > 0.78 &&
-          ((inner.box.xmax - inner.box.xmin) * (inner.box.ymax - inner.box.ymin)) <
-          ((outer.box.xmax - outer.box.xmin) * (outer.box.ymax - outer.box.ymin)) * 0.65
-        );
-        return children.length < 2;
+        return areaRatio >= 0.02 && areaRatio <= 0.85 && !(bw > cropW * 0.94 && bh > cropH * 0.94);
       });
 
       const uniqueBoxes = [];
-      for (const det of [...nonGroupBoxes].sort((a, b) => b.score - a.score)) {
-        if (!uniqueBoxes.some(u => computeIoU(u.box, det.box) > 0.42)) {
+      for (const det of [...validBoxes].sort((a, b) => b.score - a.score)) {
+        const duplicate = uniqueBoxes.some(u =>
+          computeIoU(u.box, det.box) > 0.36 ||
+          isCenterInside(det.box, u.box) ||
+          isCenterInside(u.box, det.box)
+        );
+        if (!duplicate) {
           uniqueBoxes.push(det);
         }
       }
@@ -1749,35 +1647,28 @@
       itemCanvas.height = 224;
       const itemCtx = itemCanvas.getContext('2d');
 
-      const countedMap = new Map();
+      const proposalCounts = new Map();
       const labeledBoxes = [];
 
-      let candidateRegions = uniqueBoxes.map(d => ({ box: d.box, hint: d.label, score: d.score }));
-      if (candidateRegions.length <= 1) {
-        const blobs = findForegroundBlobs(cropCanvas.getContext('2d'), cropW, cropH);
-        if (blobs.length >= 2 && blobs.length <= 12) {
-          candidateRegions = blobs.map(b => ({ box: b, hint: null, score: 0.5 }));
-        }
-      }
-
-      for (const reg of candidateRegions.slice(0, 15)) {
-        const bx = Math.max(0, Math.floor(reg.box.xmin));
-        const by = Math.max(0, Math.floor(reg.box.ymin));
-        const bw = Math.max(16, Math.min(cropW - bx, Math.ceil(reg.box.xmax - reg.box.xmin)));
-        const bh = Math.max(16, Math.min(cropH - by, Math.ceil(reg.box.ymax - reg.box.ymin)));
+      // Inspect each detected region so multiple foods in one photo are proposed separately
+      for (const det of uniqueBoxes.slice(0, 12)) {
+        const bx = Math.max(0, Math.floor(det.box.xmin));
+        const by = Math.max(0, Math.floor(det.box.ymin));
+        const bw = Math.max(20, Math.min(cropW - bx, Math.ceil(det.box.xmax - det.box.xmin)));
+        const bh = Math.max(20, Math.min(cropH - by, Math.ceil(det.box.ymax - det.box.ymin)));
 
         itemCtx.clearRect(0, 0, 224, 224);
         itemCtx.drawImage(fullSourceCanvas, cropX + bx, cropY + by, bw, bh, 0, 0, 224, 224);
-        const subUrl = itemCanvas.toDataURL('image/jpeg', 0.85);
+        const subUrl = itemCanvas.toDataURL('image/jpeg', 0.88);
 
-        const clipFood = await classifyWithClip(subUrl);
-        const food = clipFood || (reg.hint ? normalizeIngredientLabel(reg.hint) : null);
+        const prop = await proposePhotoLabel(subUrl);
+        if (prop) {
+          const prev = proposalCounts.get(prop.guess) || { guess: prop.guess, statement: prop.statement, count: 0 };
+          prev.count += 1;
+          proposalCounts.set(prop.guess, prev);
 
-        if (food) {
-          countedMap.set(food, (countedMap.get(food) || 0) + 1);
           labeledBoxes.push({
-            food,
-            score: reg.score,
+            food: prop.guess,
             box: {
               xmin: (cropX + bx) / fullSourceCanvas.width,
               ymin: (cropY + by) / fullSourceCanvas.height,
@@ -1788,16 +1679,37 @@
         }
       }
 
-      if (countedMap.size === 0) {
-        const fallbackFood =
-          (await classifyWithClip(cropDataUrl)) ||
-          (await classifyWithClip(fullSourceCanvas.toDataURL('image/jpeg', 0.85)));
-        if (fallbackFood) {
-          countedMap.set(fallbackFood, 1);
+      // If no sub-boxes were found, still ask what the overall photo looks like
+      if (proposalCounts.size === 0) {
+        const overall = await proposePhotoLabel(cropDataUrl);
+        if (overall) {
+          proposalCounts.set(overall.guess, {
+            guess: overall.guess,
+            statement: overall.statement,
+            count: 1
+          });
         }
       }
 
-      return { countedMap, labeledBoxes };
+      const proposals = [...proposalCounts.values()];
+      const llmScreened = await screenProposalsWithFreeLlm(proposals);
+
+      const confirmedFoods = new Map();
+      if (Array.isArray(llmScreened)) {
+        for (const item of llmScreened) {
+          confirmedFoods.set(item.food, (confirmedFoods.get(item.food) || 0) + item.count);
+        }
+      } else {
+        // Fallback if free LLM network request fails
+        for (const p of proposals) {
+          if (p.guess !== 'non-food object') {
+            confirmedFoods.set(p.guess, p.count);
+          }
+        }
+      }
+
+      const filteredBoxes = labeledBoxes.filter(b => confirmedFoods.has(b.food));
+      return { confirmedFoods, labeledBoxes: filteredBoxes, proposals };
     }
 
     function showSnapshotOverlay(fullSourceCanvas, labeledBoxes) {
@@ -1852,7 +1764,6 @@
       const rawW = video.videoWidth || 720;
       const rawH = video.videoHeight || 1280;
 
-      // Normalize captured frame to a true 9:16 portrait crop
       let srcX = 0, srcY = 0, srcW = rawW, srcH = rawH;
       const targetRatio = 9 / 16;
       const actualRatio = rawW / rawH;
@@ -1887,18 +1798,18 @@
       cropCanvas.width = cw;
       cropCanvas.height = ch;
       cropCanvas.getContext('2d').drawImage(canvas, cx, cy, cw, ch, 0, 0, cw, ch);
-      const cropUrl = cropCanvas.toDataURL('image/jpeg', 0.9);
+      const cropUrl = cropCanvas.toDataURL('image/jpeg', 0.88);
 
       snapBtn.disabled = true;
-      camStatus.textContent = 'Counting items...';
+      camStatus.textContent = 'Detecting foods & screening with free LLM...';
 
       try {
-        const { countedMap, labeledBoxes } = await detectAndCountMultipleItems(
+        const { confirmedFoods, labeledBoxes } = await detectMultipleFoodsInPhoto(
           canvas, cx, cy, cw, ch, cropUrl
         );
 
-        if (countedMap.size > 0) {
-          for (const [food, qty] of countedMap.entries()) {
+        if (confirmedFoods.size > 0) {
+          for (const [food, qty] of confirmedFoods.entries()) {
             const existing = basket.find(x => x.label === food);
             if (existing) {
               existing.count += qty;
@@ -1912,11 +1823,11 @@
           }
 
           renderBasket();
-          const totalInPhoto = [...countedMap.values()].reduce((acc, n) => acc + n, 0);
-          const summary = [...countedMap.entries()].map(([f, q]) => `${q}× ${f}`).join(', ');
+          const totalInPhoto = [...confirmedFoods.values()].reduce((acc, n) => acc + n, 0);
+          const summary = [...confirmedFoods.entries()].map(([f, q]) => `${q}× ${f}`).join(', ');
           camStatus.innerHTML = `<strong>Added ${totalInPhoto}:</strong> ${summary}${labeledBoxes.length ? ' · tap photo to resume' : ''}`;
         } else {
-          camStatus.textContent = 'No ingredients recognized. Add manually in Basket.';
+          camStatus.textContent = 'No food confirmed in snapshot. Try again or add manually.';
         }
       } catch {
         camStatus.textContent = 'Scan failed. Try again.';
@@ -2044,18 +1955,17 @@
       const uniqueFoods = [...new Set(basket.map(x => x.label))];
 
       setTab('recipes');
-      recipeTags.innerHTML = basket
-        .map(f => `<span class="glass-chip">${f.count}&times; ${f.label}</span>`)
-        .join('');
-      recipesOut.innerHTML = `<div class="empty-card">Searching recipes for ${uniqueFoods.join(', ')}...</div>`;
+      recipeTags.innerHTML = basket.map(f => `<span class="glass-chip">${f.count}&times; ${f.label}</span>`).join('');
+      recipesOut.innerHTML = `<div class="empty-card">Finding recipes for ${uniqueFoods.join(', ')}...</div>`;
 
       try {
         const mealScores = new Map();
         await Promise.all(uniqueFoods.map(async (food) => {
-          let res = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${encodeURIComponent(food)}`);
+          const q = food.includes('beef') ? 'beef' : food;
+          let res = await fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${encodeURIComponent(q)}`);
           let data = await res.json();
           if (!data.meals) {
-            res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(food)}`);
+            res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(q)}`);
             data = await res.json();
           }
           if (data.meals) {
@@ -2068,13 +1978,13 @@
 
         if (!mealScores.size) {
           lastFetchedRecipes = [];
-          recipesOut.innerHTML = `<div class="empty-card">No recipes matched those ingredients.</div>`;
+          renderRecipes();
           return;
         }
 
         const top = [...mealScores.values()]
           .sort((a, b) => b.matched.size - a.matched.size)
-          .slice(0, 14);
+          .slice(0, 12);
 
         const detailed = await Promise.all(top.map(async (entry) => {
           const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${entry.id}`);
@@ -2119,7 +2029,8 @@
 
         renderRecipes();
       } catch {
-        recipesOut.innerHTML = `<div class="empty-card">Network error loading recipes.</div>`;
+        lastFetchedRecipes = [];
+        renderRecipes();
       }
     }
 
@@ -2135,7 +2046,7 @@
       if (!visible.length) {
         recipesOut.innerHTML = recipeFilterMode === 'strict'
           ? `<div class="empty-card">No recipes match with only your basket and pantry staples. Switch to Allow Extra Ingredients or add more items.</div>`
-          : `<div class="empty-card">No recipes to display.</div>`;
+          : `<div class="empty-card">No recipes matched those ingredients.</div>`;
         return;
       }
 
